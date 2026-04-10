@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Корм для собак | Зверополис</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    
+</head>
+<body>
+
+    
+    
+    <header class="site-header" id="site-header">
+        <div class="header-left">
+            <div class="burger-icon" onclick="toggleMenu()">
+                <span></span><span></span><span></span>
+            </div>
+            <div class="header-logo">
+                <a href="../index.html"><img src="../assets/images/logo/logo.webp" alt="Логотип"></a>
+            </div>
+        </div>
+        <div class="header-actions">
+            <button class="header-icon-btn" onclick="toggleSearch()" aria-label="Поиск">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            </button>
+            <a href="favorites.html" class="header-icon-btn" aria-label="Избранное">
+                <img src="../assets/images/icon/favourite.webp" alt="Избранное">
+            </a>
+            <a href="cart.html" class="header-icon-btn header-cart-btn" aria-label="Корзина">
+                <img src="../assets/images/icon/shopping_сart.webp" alt="Корзина">
+                <span class="cart-badge">0</span>
+            </a>
+        </div>
+    </header>
+
+    
+    <div class="search-bar-wrap" id="search-bar-wrap">
+        <input type="text" class="search-input" placeholder="Поиск по товарам...">
+        <button class="search-submit" aria-label="Найти">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
+    </div>
+
+    
+    <div class="burger-overlay" id="burger-overlay" onclick="toggleMenu()"></div>
+    <nav class="burger-menu" id="burger-menu">
+        <div class="burger-header">
+            <div class="burger-auth">
+                <a href="login.html">Войти</a>
+                <span>|</span>
+                <a href="register.html">Регистрация</a>
+            </div>
+            <button onclick="toggleMenu()" class="burger-close">&times;</button>
+        </div>
+        <div class="burger-categories">
+            <a href="cat-food.html" class="burger-category">
+                <img src="../assets/images/icon/cat.webp" alt="Корм для кошек" class="burger-cat-icon">
+                <span>Корм для кошек</span>
+                <span class="burger-arrow">›</span>
+            </a>
+            <a href="dog-food.html" class="burger-category">
+                <img src="../assets/images/icon/dog.webp" alt="Корм для собак" class="burger-cat-icon">
+                <span>Корм для собак</span>
+                <span class="burger-arrow">›</span>
+            </a>
+            <a href="rabbit-food.html" class="burger-category">
+                <img src="../assets/images/icon/rabbit.webp" alt="Корм для кроликов" class="burger-cat-icon">
+                <span>Корм для кроликов</span>
+                <span class="burger-arrow">›</span>
+            </a>
+            <a href="all-categories.html" class="burger-category burger-all-cats">
+                <img src="../assets/images/icon/vse_categorii.webp" alt="Все категории" class="burger-cat-icon">
+                <span>Все категории</span>
+            </a>
+        </div>
+        <div class="burger-links">
+            <a href="new.html">АКЦИИ</a>
+            <a href="profile.html">ЛИЧНЫЙ КАБИНЕТ</a>
+            <a href="admin.html">АДМИН-ПАНЕЛЬ</a>
+        </div>
+        <div class="burger-contacts">
+            <div class="burger-phone">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ff9800" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.35h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9a16 16 0 0 0 6 6l.94-.94a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                <span>+7 (999) 000-00-00</span>
+            </div>
+            <div class="burger-hours">Пн – Пт: 09:00 – 18:00<br>Сб – Вс: Выходной</div>
+            <button type="button" class="burger-call-btn" onclick="openContactModal()">СВЯЗАТЬСЯ С НАМИ</button>
+        </div>
+    </nav>
+
+
+    
+<main class="cat-food-main" style="padding: 120px 20px 40px 20px; max-width: 1200px; margin: 0 auto;">
+    <h1 style="font-size: 2.2rem; font-weight: 800; text-align: center; margin-bottom: 30px;">Корм для собак</h1>
+
+    <div class="catalog-controls" style="background: #fff; padding: 20px; border-radius: 12px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.02);">
+        <div style="display: flex; gap: 20px;">
+            <div style="color: #777;">
+                Сортировать по: 
+                <select id="sort-select" style="border:1px solid #ddd; padding: 5px; border-radius: 4px;">
+                    <option value="popularity">Популярные</option>
+                    <option value="price-asc">Сначала дешевые</option>
+                    <option value="price-desc">Сначала дорогие</option>
+                </select>
+            </div>
+        </div>
+        <div style="display: flex; gap: 10px;">
+            <button onclick="toggleFilterSidebar()" style="background: #ff9800; color: #fff; border: none; padding: 10px 20px; border-radius: 20px; font-weight: 700; cursor: pointer;">Фильтр</button>
+            <button onclick="openFindFoodModal()" style="background: #D94625; color: #fff; border: none; padding: 10px 20px; border-radius: 20px; font-weight: 700; cursor: pointer;">Подобрать корм</button>
+        </div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px;">
+        
+        <div class="product-card" style="box-shadow: 0 4px 15px rgba(0,0,0,0.05); border-radius: 15px; padding: 20px; display: flex; flex-direction: column; position: relative;">
+            <div style="position: absolute; top: 15px; right: 15px; display: flex; flex-direction: column; gap: 10px; z-index: 1;">
+                <svg viewBox="0 0 24 24" width="22" height="22" stroke="#bbb" stroke-width="2" fill="none" style="cursor:pointer;" onclick="toggleFav(this)"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+            </div>
+            <div style="height: 200px; background: #f9f9f9; border-radius: 10px; margin-bottom: 15px; display: flex; align-items: center; justify-content: center; cursor: pointer;" onclick="window.location.href='card.html'">
+                <img src="../assets/images/product/dog-korm/indeika.webp" alt="Корм для собак" style="max-height: 100%; opacity: 1;">
+            </div>
+            <h3 style="font-size: 1rem; margin-bottom: 10px; flex-grow: 1; cursor: pointer;" onclick="window.location.href='card.html'">Сухой корм для щенков крупных пород с индейкой, 4 кг (Холистик)</h3>
+            <div style="color: #666; font-size: 0.9rem; margin-bottom: 15px;">
+                <div style="display: flex; justify-content: space-between; border-bottom: 1px dotted #ccc; padding-bottom: 5px; margin-bottom: 5px;">
+                    <span>Вкус</span> <span>Индейка</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; border-bottom: 1px dotted #ccc; padding-bottom: 5px; margin-bottom: 5px;">
+                    <span>Возраст</span> <span>Для щенков</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; border-bottom: 1px dotted #ccc; padding-bottom: 5px; margin-bottom: 5px;">
+                    <span>Порода</span> <span>Крупные породы</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; border-bottom: 1px dotted #ccc; padding-bottom: 5px;">
+                    <span>Класс</span> <span>Холистик</span>
+                </div>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: auto;">
+                <div style="font-weight: 800; font-size: 1.2rem;">2 548 ₽</div>
+                <div style="background: #ff9800; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer;" onclick="addToCart(this)">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+                </div>
+            </div>
+        </div>
+
+        
+        <div class="product-card" style="box-shadow: 0 4px 15px rgba(0,0,0,0.05); border-radius: 15px; padding: 20px; display: flex; flex-direction: column; position: relative;">
+            <div style="position: absolute; top: 15px; right: 15px; display: flex; flex-direction: column; gap: 10px; z-index: 1;">
+                <svg viewBox="0 0 24 24" width="22" height="22" stroke="#bbb" stroke-width="2" fill="none" style="cursor:pointer;" onclick="toggleFav(this)"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+            </div>
+            <div style="height: 200px; background: #f9f9f9; border-radius: 10px; margin-bottom: 15px; display: flex; align-items: center; justify-content: center; cursor: pointer;" onclick="window.location.href='card.html'">
+                <img src="../assets/images/product/dog-korm/kuritsa.webp" alt="Корм для собак" style="max-height: 100%; opacity: 1;">
+            </div>
+            <h3 style="font-size: 1rem; margin-bottom: 10px; flex-grow: 1; cursor: pointer;" onclick="window.location.href='card.html'">Сухой корм для взрослых собак мелких пород с говядиной, 0.9 кг (Супер-премиум)</h3>
+            <div style="color: #666; font-size: 0.9rem; margin-bottom: 15px;">
+                <div style="display: flex; justify-content: space-between; border-bottom: 1px dotted #ccc; padding-bottom: 5px; margin-bottom: 5px;">
+                    <span>Вкус</span> <span>Говядина</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; border-bottom: 1px dotted #ccc; padding-bottom: 5px; margin-bottom: 5px;">
+                    <span>Возраст</span> <span>Для взрослых</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; border-bottom: 1px dotted #ccc; padding-bottom: 5px; margin-bottom: 5px;">
+                    <span>Порода</span> <span>Мелкие породы</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; border-bottom: 1px dotted #ccc; padding-bottom: 5px;">
+                    <span>Класс</span> <span>Супер-премиум</span>
+                </div>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: auto;">
+                <div style="font-weight: 800; font-size: 1.2rem;">599 ₽</div>
+                <div style="background: #ff9800; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer;" onclick="addToCart(this)">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+                </div>
+            </div>
+        </div>
+
+        
+        <div class="product-card" style="box-shadow: 0 4px 15px rgba(0,0,0,0.05); border-radius: 15px; padding: 20px; display: flex; flex-direction: column; position: relative;">
+            <div style="position: absolute; top: 15px; right: 15px; display: flex; flex-direction: column; gap: 10px; z-index: 1;">
+                <svg viewBox="0 0 24 24" width="22" height="22" stroke="#bbb" stroke-width="2" fill="none" style="cursor:pointer;" onclick="toggleFav(this)"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+            </div>
+            <div style="height: 200px; background: #f9f9f9; border-radius: 10px; margin-bottom: 15px; display: flex; align-items: center; justify-content: center; cursor: pointer;" onclick="window.location.href='card.html'">
+                <img src="../assets/images/product/dog-korm/losos.webp" alt="Корм для собак" style="max-height: 100%; opacity: 1;">
+            </div>
+            <h3 style="font-size: 1rem; margin-bottom: 10px; flex-grow: 1; cursor: pointer;" onclick="window.location.href='card.html'">Сухой корм для взрослых собак мелких пород с лососем, 2 кг (Супер-премиум)</h3>
+            <div style="color: #666; font-size: 0.9rem; margin-bottom: 15px;">
+                <div style="display: flex; justify-content: space-between; border-bottom: 1px dotted #ccc; padding-bottom: 5px; margin-bottom: 5px;">
+                    <span>Вкус</span> <span>Лосось</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; border-bottom: 1px dotted #ccc; padding-bottom: 5px; margin-bottom: 5px;">
+                    <span>Возраст</span> <span>Для взрослых</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; border-bottom: 1px dotted #ccc; padding-bottom: 5px; margin-bottom: 5px;">
+                    <span>Порода</span> <span>Мелкие породы</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; border-bottom: 1px dotted #ccc; padding-bottom: 5px;">
+                    <span>Класс</span> <span>Супер-премиум</span>
+                </div>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: auto;">
+                <div style="font-weight: 800; font-size: 1.2rem;">1 840 ₽</div>
+                <div style="background: #ff9800; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer;" onclick="addToCart(this)">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+                </div>
+            </div>
+        </div>
+
+        
+        <div class="product-card" style="box-shadow: 0 4px 15px rgba(0,0,0,0.05); border-radius: 15px; padding: 20px; display: flex; flex-direction: column; position: relative;">
+            <div style="position: absolute; top: 15px; right: 15px; display: flex; flex-direction: column; gap: 10px; z-index: 1;">
+                <svg viewBox="0 0 24 24" width="22" height="22" stroke="#bbb" stroke-width="2" fill="none" style="cursor:pointer;" onclick="toggleFav(this)"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+            </div>
+            <div style="height: 200px; background: #f9f9f9; border-radius: 10px; margin-bottom: 15px; display: flex; align-items: center; justify-content: center; cursor: pointer;" onclick="window.location.href='card.html'">
+                <img src="../assets/images/product/dog-korm/telyatina.webp" alt="Корм для собак" style="max-height: 100%; opacity: 1;">
+            </div>
+            <h3 style="font-size: 1rem; margin-bottom: 10px; flex-grow: 1; cursor: pointer;" onclick="window.location.href='card.html'">Влажный корм для щенков с телятиной, пакетик 100 г (Премиум)</h3>
+            <div style="color: #666; font-size: 0.9rem; margin-bottom: 15px;">
+                <div style="display: flex; justify-content: space-between; border-bottom: 1px dotted #ccc; padding-bottom: 5px; margin-bottom: 5px;">
+                    <span>Вкус</span> <span>Телятина</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; border-bottom: 1px dotted #ccc; padding-bottom: 5px; margin-bottom: 5px;">
+                    <span>Возраст</span> <span>Для щенков</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; border-bottom: 1px dotted #ccc; padding-bottom: 5px; margin-bottom: 5px;">
+                    <span>Тип</span> <span>Влажный корм</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; border-bottom: 1px dotted #ccc; padding-bottom: 5px;">
+                    <span>Класс</span> <span>Премиум</span>
+                </div>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: auto;">
+                <div style="font-weight: 800; font-size: 1.2rem;">85 ₽</div>
+                <div style="background: #ff9800; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer;" onclick="addToCart(this)">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+                </div>
+            </div>
+        </div>
+
+        
+        <div class="product-card" style="box-shadow: 0 4px 15px rgba(0,0,0,0.05); border-radius: 15px; padding: 20px; display: flex; flex-direction: column; position: relative;">
+            <div style="position: absolute; top: 15px; right: 15px; display: flex; flex-direction: column; gap: 10px; z-index: 1;">
+                <svg viewBox="0 0 24 24" width="22" height="22" stroke="#bbb" stroke-width="2" fill="none" style="cursor:pointer;" onclick="toggleFav(this)"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+            </div>
+            <div style="height: 200px; background: #f9f9f9; border-radius: 10px; margin-bottom: 15px; display: flex; align-items: center; justify-content: center; cursor: pointer;" onclick="window.location.href='card.html'">
+                <img src="../assets/images/product/dog-korm/losos.webp" alt="Корм для собак" style="max-height: 100%; opacity: 1;">
+            </div>
+            <h3 style="font-size: 1rem; margin-bottom: 10px; flex-grow: 1; cursor: pointer;" onclick="window.location.href='card.html'">Корм для активных собак средних пород с лососем, 3 кг (Холистик)</h3>
+            <div style="color: #666; font-size: 0.9rem; margin-bottom: 15px;">
+                <div style="display: flex; justify-content: space-between; border-bottom: 1px dotted #ccc; padding-bottom: 5px; margin-bottom: 5px;">
+                    <span>Вкус</span> <span>Лосось</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; border-bottom: 1px dotted #ccc; padding-bottom: 5px; margin-bottom: 5px;">
+                    <span>Возраст</span> <span>Для взрослых</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; border-bottom: 1px dotted #ccc; padding-bottom: 5px; margin-bottom: 5px;">
+                    <span>Порода</span> <span>Средние породы</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; border-bottom: 1px dotted #ccc; padding-bottom: 5px; margin-bottom: 5px;">
+                    <span>Назначение</span> <span>Для активных</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; border-bottom: 1px dotted #ccc; padding-bottom: 5px;">
+                    <span>Класс</span> <span>Холистик</span>
+                </div>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: auto;">
+                <div style="font-weight: 800; font-size: 1.2rem;">1 299 ₽</div>
+                <div style="background: #ff9800; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer;" onclick="addToCart(this)">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+                </div>
+            </div>
+        </div>
+
+        
+        <div class="product-card" style="box-shadow: 0 4px 15px rgba(0,0,0,0.05); border-radius: 15px; padding: 20px; display: flex; flex-direction: column; position: relative;">
+            <div style="position: absolute; top: 15px; right: 15px; display: flex; flex-direction: column; gap: 10px; z-index: 1;">
+                <svg viewBox="0 0 24 24" width="22" height="22" stroke="#bbb" stroke-width="2" fill="none" style="cursor:pointer;" onclick="toggleFav(this)"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+            </div>
+            <div style="height: 200px; background: #f9f9f9; border-radius: 10px; margin-bottom: 15px; display: flex; align-items: center; justify-content: center; cursor: pointer;" onclick="window.location.href='card.html'">
+                <img src="../assets/images/product/dog-korm/kuritsa.webp" alt="Корм для собак" style="max-height: 100%; opacity: 1;">
+            </div>
+            <h3 style="font-size: 1rem; margin-bottom: 10px; flex-grow: 1; cursor: pointer;" onclick="window.location.href='card.html'">Сухой корм для взрослых собак крупных пород с говядиной, 3 кг (Холистик)</h3>
+            <div style="color: #666; font-size: 0.9rem; margin-bottom: 15px;">
+                <div style="display: flex; justify-content: space-between; border-bottom: 1px dotted #ccc; padding-bottom: 5px; margin-bottom: 5px;">
+                    <span>Вкус</span> <span>Говядина</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; border-bottom: 1px dotted #ccc; padding-bottom: 5px; margin-bottom: 5px;">
+                    <span>Возраст</span> <span>Для взрослых</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; border-bottom: 1px dotted #ccc; padding-bottom: 5px; margin-bottom: 5px;">
+                    <span>Порода</span> <span>Крупные породы</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; border-bottom: 1px dotted #ccc; padding-bottom: 5px;">
+                    <span>Класс</span> <span>Холистик</span>
+                </div>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: auto;">
+                <div style="font-weight: 800; font-size: 1.2rem;">2 299 ₽</div>
+                <div style="background: #ff9800; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer;" onclick="addToCart(this)">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+                </div>
+            </div>
+        </div>
+
+        
+        <div class="product-card" style="box-shadow: 0 4px 15px rgba(0,0,0,0.05); border-radius: 15px; padding: 20px; display: flex; flex-direction: column; position: relative;">
+            <div style="position: absolute; top: 15px; right: 15px; display: flex; flex-direction: column; gap: 10px; z-index: 1;">
+                <svg viewBox="0 0 24 24" width="22" height="22" stroke="#bbb" stroke-width="2" fill="none" style="cursor:pointer;" onclick="toggleFav(this)"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+            </div>
+            <div style="height: 200px; background: #f9f9f9; border-radius: 10px; margin-bottom: 15px; display: flex; align-items: center; justify-content: center; cursor: pointer;" onclick="window.location.href='card.html'">
+                <img src="../assets/images/product/dog-korm/indeika.webp" alt="Корм для собак" style="max-height: 100%; opacity: 1;">
+            </div>
+            <h3 style="font-size: 1rem; margin-bottom: 10px; flex-grow: 1; cursor: pointer;" onclick="window.location.href='card.html'">Влажный корм для взрослых собак с индейкой, пакетик 400 г (Супер-премиум)</h3>
+            <div style="color: #666; font-size: 0.9rem; margin-bottom: 15px;">
+                <div style="display: flex; justify-content: space-between; border-bottom: 1px dotted #ccc; padding-bottom: 5px; margin-bottom: 5px;">
+                    <span>Вкус</span> <span>Индейка</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; border-bottom: 1px dotted #ccc; padding-bottom: 5px; margin-bottom: 5px;">
+                    <span>Возраст</span> <span>Для взрослых</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; border-bottom: 1px dotted #ccc; padding-bottom: 5px; margin-bottom: 5px;">
+                    <span>Тип</span> <span>Влажный корм</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; border-bottom: 1px dotted #ccc; padding-bottom: 5px;">
+                    <span>Класс</span> <span>Супер-премиум</span>
+                </div>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: auto;">
+                <div style="font-weight: 800; font-size: 1.2rem;">149 ₽</div>
+                <div style="background: #ff9800; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer;" onclick="addToCart(this)">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+                </div>
+            </div>
+        </div>
+
+        
+        <div class="product-card" style="box-shadow: 0 4px 15px rgba(0,0,0,0.05); border-radius: 15px; padding: 20px; display: flex; flex-direction: column; position: relative;">
+            <div style="position: absolute; top: 15px; right: 15px; display: flex; flex-direction: column; gap: 10px; z-index: 1;">
+                <svg viewBox="0 0 24 24" width="22" height="22" stroke="#bbb" stroke-width="2" fill="none" style="cursor:pointer;" onclick="toggleFav(this)"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+            </div>
+            <div style="height: 200px; background: #f9f9f9; border-radius: 10px; margin-bottom: 15px; display: flex; align-items: center; justify-content: center; cursor: pointer;" onclick="window.location.href='card.html'">
+                <img src="../assets/images/product/dog-korm/telyatina.webp" alt="Корм для собак" style="max-height: 100%; opacity: 1;">
+            </div>
+            <h3 style="font-size: 1rem; margin-bottom: 10px; flex-grow: 1; cursor: pointer;" onclick="window.location.href='card.html'">Сухой корм для щенков средних пород с телятиной, 1.5 кг (Премиум)</h3>
+            <div style="color: #666; font-size: 0.9rem; margin-bottom: 15px;">
+                <div style="display: flex; justify-content: space-between; border-bottom: 1px dotted #ccc; padding-bottom: 5px; margin-bottom: 5px;">
+                    <span>Вкус</span> <span>Телятина</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; border-bottom: 1px dotted #ccc; padding-bottom: 5px; margin-bottom: 5px;">
+                    <span>Возраст</span> <span>Для щенков</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; border-bottom: 1px dotted #ccc; padding-bottom: 5px; margin-bottom: 5px;">
+                    <span>Порода</span> <span>Средние породы</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; border-bottom: 1px dotted #ccc; padding-bottom: 5px;">
+                    <span>Класс</span> <span>Премиум</span>
+                </div>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: auto;">
+                <div style="font-weight: 800; font-size: 1.2rem;">899 ₽</div>
+                <div style="background: #ff9800; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer;" onclick="addToCart(this)">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+                </div>
+            </div>
+        </div>
+
+        
+        <div class="product-card" style="box-shadow: 0 4px 15px rgba(0,0,0,0.05); border-radius: 15px; padding: 20px; display: flex; flex-direction: column; position: relative;">
+            <div style="position: absolute; top: 15px; right: 15px; display: flex; flex-direction: column; gap: 10px; z-index: 1;">
+                <svg viewBox="0 0 24 24" width="22" height="22" stroke="#bbb" stroke-width="2" fill="none" style="cursor:pointer;" onclick="toggleFav(this)"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+            </div>
+            <div style="height: 200px; background: #f9f9f9; border-radius: 10px; margin-bottom: 15px; display: flex; align-items: center; justify-content: center; cursor: pointer;" onclick="window.location.href='card.html'">
+                <img src="../assets/images/product/dog-korm/losos.webp" alt="Корм для собак" style="max-height: 100%; opacity: 1;">
+            </div>
+            <h3 style="font-size: 1rem; margin-bottom: 10px; flex-grow: 1; cursor: pointer;" onclick="window.location.href='card.html'">Сухой корм для пожилых собак мелких пород с лососем, 1.5 кг (Супер-премиум)</h3>
+            <div style="color: #666; font-size: 0.9rem; margin-bottom: 15px;">
+                <div style="display: flex; justify-content: space-between; border-bottom: 1px dotted #ccc; padding-bottom: 5px; margin-bottom: 5px;">
+                    <span>Вкус</span> <span>Лосось</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; border-bottom: 1px dotted #ccc; padding-bottom: 5px; margin-bottom: 5px;">
+                    <span>Возраст</span> <span>Для пожилых</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; border-bottom: 1px dotted #ccc; padding-bottom: 5px; margin-bottom: 5px;">
+                    <span>Порода</span> <span>Мелкие породы</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; border-bottom: 1px dotted #ccc; padding-bottom: 5px;">
+                    <span>Класс</span> <span>Супер-премиум</span>
+                </div>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: auto;">
+                <div style="font-weight: 800; font-size: 1.2rem;">1 199 ₽</div>
+                <div style="background: #ff9800; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer;" onclick="addToCart(this)">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</main>
+
+
+<div id="find-food-modal" style="position: fixed; inset: 0; z-index: 10000; background: rgba(0,0,0,0.5); display: none; align-items: center; justify-content: center;">
+    <div style="background: #fff; width: 400px; max-width: 90%; border-radius: 20px; padding: 30px; position: relative; max-height: 90vh; overflow-y: auto;">
+        <button onclick="closeFindFoodModal()" style="position: absolute; right: 20px; top: 20px; background: none; border: none; font-size: 1.5rem; cursor: pointer; color: #666;">&times;</button>
+        <h2 style="text-align: center; font-size: 1.5rem; font-weight: 700; color: #222; margin-bottom: 30px;">Подобрать корм</h2>
+        
+        <div style="margin-bottom: 20px; text-align: center;">
+            <div style="margin-bottom: 10px; font-size: 1rem; color: #444;">Ваш питомец</div>
+            <select id="ff-step1" onchange="ffChangePet()" style="width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 20px; outline: none; appearance: auto; font-size: 1rem;">
+                <option value="" disabled selected>Выберите</option>
+                <option value="dog">Собака</option>
+                <option value="cat">Кошка</option>
+                <option value="rabbit">Кролик</option>
+            </select>
+        </div>
+        
+        <div id="ff-step2-container" style="margin-bottom: 20px; text-align: center; display: none;">
+            <div style="margin-bottom: 10px; font-size: 1rem; color: #444;">Категория / Размер</div>
+            <select id="ff-step2" onchange="ffNextStep(this, 'ff-step3')" style="width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 20px; outline: none; background: #fff; color: #222; appearance: auto; font-size: 1rem; transition: 0.3s;">
+            </select>
+        </div>
+        
+        <div id="ff-step3-container" style="margin-bottom: 20px; text-align: center; display: none;">
+            <div style="margin-bottom: 10px; font-size: 1rem; color: #444;">Особенность / Вкус</div>
+            <select id="ff-step3" onchange="ffCheckResult()" style="width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 20px; outline: none; background: #fff; color: #222; appearance: auto; font-size: 1rem; transition: 0.3s;">
+            </select>
+        </div>
+        
+        <div id="ff-result" style="display: none; text-align: center; border-top: 1px solid #eee; padding-top: 20px;">
+            <div id="ff-result-text" style="font-size: 0.95rem; font-weight: 500; color: #333; margin-bottom: 15px; line-height: 1.4;">
+                Корм найден!
+            </div>
+            <div style="height: 120px; background: #f9f9f9; border-radius: 10px; margin-bottom: 20px; display: inline-flex; align-items: center; justify-content: center; width: 100px;">
+                 <span style="font-size: 50px;" id="ff-result-emoji">🐾</span>
+            </div>
+            <div>
+                <button onclick="window.location.href='dog-food.html'" style="background: #EFA823; color: #fff; border: none; padding: 12px 30px; border-radius: 25px; font-weight: 700; font-size: 1rem; cursor: pointer; box-shadow: 0 4px 10px rgba(239, 168, 35, 0.3);">Перейти к корму</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const petOptions = {
+        dog: {
+            step2: ['Для мелких пород', 'Для средних пород', 'Для крупных пород'],
+            step3: ['Говядина', 'Индейка', 'Черная львинка', 'Лосось']
+        },
+        cat: {
+            step2: ['Для котят', 'Для взрослых', 'Для стерилизованных', 'Для пожилых'],
+            step3: ['Курица', 'Рыба', 'Говядина', 'Индейка']
+        },
+        rabbit: {
+            step2: ['Карликовый кролик', 'Декоративный кролик', 'Универсальный для грызунов'],
+            step3: ['Травяные гранулы', 'Сено с мятой', 'Овощной микс']
+        }
+    };
+
+    function openFindFoodModal() {
+        document.getElementById('find-food-modal').style.display = 'flex';
+    }
+    
+    function closeFindFoodModal() {
+        document.getElementById('find-food-modal').style.display = 'none';
+        document.getElementById('ff-step1').selectedIndex = 0;
+        document.getElementById('ff-step2-container').style.display = 'none';
+        document.getElementById('ff-step3-container').style.display = 'none';
+        document.getElementById('ff-result').style.display = 'none';
+    }
+    
+    function ffChangePet() {
+        const pet = document.getElementById('ff-step1').value;
+        const s2 = document.getElementById('ff-step2');
+        s2.innerHTML = '<option value="" disabled selected>Выберите</option>';
+        petOptions[pet].step2.forEach(opt => {
+            s2.innerHTML += `<option value="${opt}">${opt}</option>`;
+        });
+        
+        document.getElementById('ff-step2-container').style.display = 'block';
+        document.getElementById('ff-step3-container').style.display = 'none';
+        document.getElementById('ff-result').style.display = 'none';
+    }
+    
+    function ffNextStep(el, nextId) {
+        if(el.value) {
+            const pet = document.getElementById('ff-step1').value;
+            const s3 = document.getElementById('ff-step3');
+            s3.innerHTML = '<option value="" disabled selected>Выберите</option>';
+            petOptions[pet].step3.forEach(opt => {
+                s3.innerHTML += `<option value="${opt}">${opt}</option>`;
+            });
+            document.getElementById('ff-step3-container').style.display = 'block';
+            document.getElementById('ff-result').style.display = 'none';
+        }
+    }
+    
+    function ffCheckResult() {
+        if(document.getElementById('ff-step3').value) {
+            const pet = document.getElementById('ff-step1').value;
+            let resText = "Отличный выбор!";
+            let emoji = "🐾";
+            if (pet === "dog") { resText = "Рекомендуем:"; emoji = "🐕"; }
+            else if (pet === "cat") { resText = "Рекомендуем: Cat Premium Wellness"; emoji = "🐈"; }
+            else if (pet === "rabbit") { resText = "Рекомендуем: Здоровый Кролик (Травяные гранулы)"; emoji = "🐇"; }
+            
+            document.getElementById('ff-result-text').innerText = resText;
+            document.getElementById('ff-result-emoji').innerText = emoji;
+            document.getElementById('ff-result').style.display = 'block';
+        }
+    }
+</script>
+
+
+
+<div id="filter-sidebar" class="hidden" style="position: fixed; inset: 0; z-index: 9999; background: rgba(0,0,0,0.5); display: none;">
+    <div style="position: absolute; right: 0; top: 0; bottom: 0; width: 400px; max-width: 100%; background: #fff; padding: 30px; overflow-y: auto; box-shadow: -5px 0 20px rgba(0,0,0,0.1);">
+        <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #eee; padding-bottom: 15px; margin-bottom: 25px;">
+            <h2 style="font-size: 1.5rem; font-weight: 800; cursor: pointer; color: #111;">КАТЕГОРИИ</h2>
+            <button onclick="toggleFilterSidebar()" style="background: none; border: none; font-size: 1.5rem; cursor: pointer;">&times;</button>
+        </div>
+        
+        <script>
+            function toggleFilterSidebar() {
+                const el = document.getElementById('filter-sidebar');
+                if (el.style.display === 'none') {
+                    el.style.display = 'block';
+                } else {
+                    el.style.display = 'none';
+                }
+            }
+        </script>
+
+        <div style="margin-bottom: 30px;">
+            <h3 style="font-size: 1.1rem; margin-bottom: 15px; color: #333; cursor: pointer;">Вкус</h3>
+            <label style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px; cursor: pointer;">
+                <input type="checkbox" style="accent-color: #ff9800; width: 18px; height: 18px;"> <span>Говядина</span>
+            </label>
+            <label style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px; cursor: pointer;">
+                <input type="checkbox" style="accent-color: #ff9800; width: 18px; height: 18px;"> <span>Индейка</span>
+            </label>
+            <label style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px; cursor: pointer;">
+                <input type="checkbox" style="accent-color: #ff9800; width: 18px; height: 18px;"> <span>Телятина</span>
+            </label>
+            <label style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px; cursor: pointer;">
+                <input type="checkbox" style="accent-color: #ff9800; width: 18px; height: 18px;"> <span>Лосось</span>
+            </label>
+        </div>
+
+        <div style="margin-bottom: 30px;">
+            <h3 style="font-size: 1.1rem; margin-bottom: 15px; color: #333; cursor: pointer;">Возраст</h3>
+            <label style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px; cursor: pointer;">
+                <input type="checkbox" style="accent-color: #ff9800; width: 18px; height: 18px;"> <span>Для щенков</span>
+            </label>
+            <label style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px; cursor: pointer;">
+                <input type="checkbox" style="accent-color: #ff9800; width: 18px; height: 18px;"> <span>Для взрослых</span>
+            </label>
+            <label style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px; cursor: pointer;">
+                <input type="checkbox" style="accent-color: #ff9800; width: 18px; height: 18px;"> <span>Для пожилых</span>
+            </label>
+        </div>
+
+        <div style="margin-bottom: 30px;">
+            <h3 style="font-size: 1.1rem; margin-bottom: 15px; color: #333; cursor: pointer;">Порода / Размер</h3>
+            <label style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px; cursor: pointer;">
+                <input type="checkbox" style="accent-color: #ff9800; width: 18px; height: 18px;"> <span>Мелкие породы</span>
+            </label>
+            <label style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px; cursor: pointer;">
+                <input type="checkbox" style="accent-color: #ff9800; width: 18px; height: 18px;"> <span>Средние породы</span>
+            </label>
+            <label style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px; cursor: pointer;">
+                <input type="checkbox" style="accent-color: #ff9800; width: 18px; height: 18px;"> <span>Крупные породы</span>
+            </label>
+        </div>
+
+        <div style="margin-bottom: 30px;">
+            <h3 style="font-size: 1.1rem; margin-bottom: 15px; color: #333; cursor: pointer;">Назначение</h3>
+            <label style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px; cursor: pointer;">
+                <input type="checkbox" style="accent-color: #ff9800; width: 18px; height: 18px;"> <span>Для активных</span>
+            </label>
+            <label style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px; cursor: pointer;">
+                <input type="checkbox" style="accent-color: #ff9800; width: 18px; height: 18px;"> <span>Для стерилизованных</span>
+            </label>
+            <label style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px; cursor: pointer;">
+                <input type="checkbox" style="accent-color: #ff9800; width: 18px; height: 18px;"> <span>Для кастрированных</span>
+            </label>
+        </div>
+
+        <div style="margin-bottom: 30px;">
+            <h3 style="font-size: 1.1rem; margin-bottom: 15px; color: #333; cursor: pointer;">Класс корма</h3>
+            <label style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px; cursor: pointer;">
+                <input type="checkbox" style="accent-color: #ff9800; width: 18px; height: 18px;"> <span>Премиум</span>
+            </label>
+            <label style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px; cursor: pointer;">
+                <input type="checkbox" style="accent-color: #ff9800; width: 18px; height: 18px;"> <span>Супер-премиум</span>
+            </label>
+            <label style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px; cursor: pointer;">
+                <input type="checkbox" style="accent-color: #ff9800; width: 18px; height: 18px;"> <span>Холистик</span>
+            </label>
+        </div>
+
+        <button onclick="simulateApplyFilters()" style="width: 100%; border: none; padding: 15px; border-radius: 10px; font-weight: bold; background-color: var(--primary-color, #D94625); color: #fff; cursor: pointer; font-size: 1rem;">Применить фильтры</button>
+        
+    </div>
+</div>
+
+        <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-col">
+                <h4 class="footer-title">О компании</h4>
+                <ul class="footer-links">
+                    <li></li>
+                    <li><a href="new.html">Акции</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4 class="footer-title">Каталог</h4>
+                <ul class="footer-links">
+                    <li><a href="dog-food.html">Корм для собак</a></li>
+                    <li><a href="cat-food.html">Корм для кошек</a></li>
+                    <li><a href="rabbit-food.html">Корм для кроликов</a></li>
+                    <li><a href="all-categories.html">Все категории</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <div class="footer-socials">
+                    <h4 class="footer-title">Мы на маркетплейсах</h4>
+                    <div class="social-icons">
+                        <a href="#" class="social-link" aria-label="OZON"><img src="../assets/images/icon/ozon.webp" alt="OZON"></a>
+                        <a href="#" class="social-link" aria-label="Wildberries"><img src="../assets/images/icon/wb.webp" alt="WB"></a>
+                    </div>
+                </div>
+                <div class="footer-socials">
+                    <h4 class="footer-title">Оставайтесь на связи</h4>
+                    <div class="social-icons">
+                        <a href="#" class="social-link" aria-label="ВКонтакте"><img src="../assets/images/icon/vk.webp" alt="VK"></a>
+                        <a href="#" class="social-link" aria-label="Telegram"><img src="../assets/images/icon/tg.webp" alt="TG"></a>
+                    </div>
+                </div>
+                <div class="footer-schedule">
+                    <h4 class="footer-title">Режим работы</h4>
+                    <p>Пн - Пт: 09:00 - 18:00</p>
+                    <p>Сб - Вс: Выходной</p>
+                </div>
+            </div>
+            <div class="footer-col footer-contact-col">
+                <h4 class="footer-title">Наши контакты</h4>
+                <ul class="footer-contact-info">
+                    <li><span class="ico">📞</span> +7 (999) 000-00-00</li>
+                    <li><span class="ico">📍</span> г. Москва</li>
+                    <li><span class="ico">✉️</span> info@zveropolis.ru</li>
+                </ul>
+                <a href="#" class="btn-order-call" onclick="openContactModal(); return false;">Заказать звонок</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>2026 &copy; «Зверополис» Все права защищены.</p>
+        </div>
+    </footer>
+
+<script src="../js/main.js"></script>
+</body>
+</html>

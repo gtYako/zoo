@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Кабинет | Зверополис</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body style="display: flex; flex-direction: column; min-height: 100vh; padding-top: 70px;">
+
+    
+    <header class="site-header" id="site-header">
+        <div class="header-left">
+            <div class="burger-icon" onclick="toggleMenu()">
+                <span></span><span></span><span></span>
+            </div>
+            <div class="header-logo">
+                <a href="../index.html"><img src="../assets/images/logo/logo.webp" alt="Логотип"></a>
+            </div>
+        </div>
+        <div class="header-actions">
+            <button class="header-icon-btn" onclick="toggleSearch()" aria-label="Поиск">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            </button>
+            <a href="favorites.html" class="header-icon-btn" aria-label="Избранное">
+                <img src="../assets/images/icon/favourite.webp" alt="Избранное">
+            </a>
+            <a href="cart.html" class="header-icon-btn header-cart-btn" aria-label="Корзина">
+                <img src="../assets/images/icon/shopping_сart.webp" alt="Корзина">
+                <span class="cart-badge">0</span>
+            </a>
+        </div>
+    </header>
+
+    
+    <div class="search-bar-wrap" id="search-bar-wrap">
+        <input type="text" class="search-input" placeholder="Поиск по товарам...">
+        <button class="search-submit" aria-label="Найти">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
+    </div>
+
+    
+    <div class="burger-overlay" id="burger-overlay" onclick="toggleMenu()"></div>
+    <nav class="burger-menu" id="burger-menu">
+        <div class="burger-header">
+            <div class="burger-auth">
+                <a href="login.html">Войти</a>
+                <span>|</span>
+                <a href="register.html">Регистрация</a>
+            </div>
+            <button onclick="toggleMenu()" class="burger-close">&times;</button>
+        </div>
+        <div class="burger-categories">
+            <a href="cat-food.html" class="burger-category">
+                <img src="../assets/images/icon/cat.webp" alt="Товары для кошек" class="burger-cat-icon">
+                <span>Товары для кошек</span>
+                <span class="burger-arrow">›</span>
+            </a>
+            <a href="dog-food.html" class="burger-category">
+                <img src="../assets/images/icon/dog.webp" alt="Товары для собак" class="burger-cat-icon">
+                <span>Товары для собак</span>
+                <span class="burger-arrow">›</span>
+            </a>
+            <a href="rabbit-food.html" class="burger-category">
+                <img src="../assets/images/icon/rabbit.webp" alt="Корм для кроликов" class="burger-cat-icon">
+                <span>Корм для кроликов</span>
+                <span class="burger-arrow">›</span>
+            </a>
+            <a href="all-categories.html" class="burger-category burger-all-cats">
+                <img src="../assets/images/icon/vse_categorii.webp" alt="Все категории" class="burger-cat-icon">
+                <span>Все категории</span>
+            </a>
+        </div>
+        <div class="burger-links">
+            <a href="new.html">АКЦИИ</a>
+            <a href="profile.html">ЛИЧНЫЙ КАБИНЕТ</a>
+            <a href="admin.html">АДМИН-ПАНЕЛЬ</a>
+        </div>
+        <div class="burger-contacts">
+            <div class="burger-phone">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ff9800" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.35h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9a16 16 0 0 0 6 6l.94-.94a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                <span>+7 (999) 000-00-00</span>
+            </div>
+            <div class="burger-hours">Пн – Пт: 09:00 – 18:00<br>Сб – Вс: Выходной</div>
+            <button type="button" class="burger-call-btn" onclick="openContactModal()">СВЯЗАТЬСЯ С НАМИ</button>
+        </div>
+    </nav>
+
+    
+    
+
+    
+    
+    
+    <main style="flex: 1; padding: 1.5rem 1rem 0;">
+        <div id="profile-root"></div>
+    </main>
+    <script>
+    (function() {
+        var user = null;
+        try { user = JSON.parse(localStorage.getItem('zveropolis_user')); } catch(e) {}
+        if (!user) { window.location.href = 'login.html'; return; }
+        var orders = [];
+        try { orders = JSON.parse(localStorage.getItem('zveropolis_orders_' + user.email.toLowerCase())) || []; } catch(e) {}
+
+        function saveUser() {
+            localStorage.setItem('zveropolis_user', JSON.stringify(user));
+            try {
+                var users = JSON.parse(localStorage.getItem('zveropolis_users')) || [];
+                for (var i = 0; i < users.length; i++) {
+                    if (users[i].email.toLowerCase() === user.email.toLowerCase()) {
+                        users[i].name = user.name;
+                        if (user.avatar !== undefined) users[i].avatar = user.avatar;
+                        if (user._newPwd) { users[i].password = user._newPwd; delete user._newPwd; }
+                        break;
+                    }
+                }
+                localStorage.setItem('zveropolis_users', JSON.stringify(users));
+            } catch(e) {}
+        }
+
+        function showMsg(id, msg, ok) {
+            var el = document.getElementById(id);
+            if (!el) return;
+            el.textContent = msg;
+            el.style.color = ok ? '#4caf50' : '#f44336';
+            el.style.display = 'block';
+            setTimeout(function() { el.style.display = 'none'; }, 3000);
+        }
+
+        function statusInfo(s) {
+            var map = {
+                'new':       { label: 'В обработке',    bg: '#fff3e0', color: '#e65100' },
+                'shipping':  { label: 'Доставляется',  bg: '#e3f2fd', color: '#1565c0' },
+                'delivered': { label: 'Доставлен',     bg: '#e8f5e9', color: '#2e7d32' }
+            };
+            return map[s] || map['new'];
+        }
+        function delivLabel(d) {
+            return d === 'pickup' ? 'Самовывоз' : d === 'cdek' ? 'СДЭК' : 'Курьер';
+        }
+
+        window.logoutUser = function(e) {
+            e && e.preventDefault();
+            localStorage.removeItem('zveropolis_user');
+            window.location.href = 'login.html';
+        };
+
+        window.saveProfileName = function() {
+            var val = document.getElementById('edit-name-input').value.trim();
+            if (!val) { showMsg('name-msg', 'Введите имя', false); return; }
+            user.name = val;
+            saveUser();
+            var nd = document.getElementById('profile-name-display');
+            var ini = document.getElementById('profile-initial');
+            if (nd) nd.textContent = val;
+            if (ini) ini.textContent = val.charAt(0).toUpperCase();
+            showMsg('name-msg', 'Имя сохранено!', true);
+        };
+
+        window.saveProfilePassword = function() {
+            var oldPwd = document.getElementById('edit-old-pwd').value;
+            var newPwd = document.getElementById('edit-new-pwd').value;
+            var repPwd = document.getElementById('edit-rep-pwd').value;
+            var storedPwd = '';
+            try {
+                var users = JSON.parse(localStorage.getItem('zveropolis_users')) || [];
+                for (var i = 0; i < users.length; i++) {
+                    if (users[i].email.toLowerCase() === user.email.toLowerCase()) {
+                        storedPwd = users[i].password || '';
+                        break;
+                    }
+                }
+            } catch(e) {}
+            if (storedPwd && oldPwd !== storedPwd) { showMsg('pwd-msg', 'Неверный текущий пароль', false); return; }
+            if (newPwd.length < 8) { showMsg('pwd-msg', 'Пароль должен содержать минимум 8 символов', false); return; }
+            if (!/[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/.test(newPwd)) { showMsg('pwd-msg', 'Пароль должен содержать хотя бы один спецсимвол (!@#$%^&*...)', false); return; }
+            if (newPwd !== repPwd) { showMsg('pwd-msg', 'Пароли не совпадают', false); return; }
+            user._newPwd = newPwd;
+            saveUser();
+            document.getElementById('edit-old-pwd').value = '';
+            document.getElementById('edit-new-pwd').value = '';
+            document.getElementById('edit-rep-pwd').value = '';
+            showMsg('pwd-msg', 'Пароль успешно изменён!', true);
+        };
+
+        window.pickAvatar = function() {
+            document.getElementById('avatar-file-input').click();
+        };
+
+        window.onAvatarChange = function(input) {
+            var file = input.files[0];
+            if (!file) return;
+            if (file.size > 2 * 1024 * 1024) { alert('Файл слишком большой (макс. 2МБ)'); return; }
+            var reader = new FileReader();
+            reader.onload = function(ev) {
+                user.avatar = ev.target.result;
+                saveUser();
+                var wrap = document.getElementById('avatar-wrap');
+                if (wrap) {
+                    wrap.innerHTML = '<img src="' + ev.target.result + '" style="width:100%;height:100%;border-radius:50%;object-fit:cover;">'
+                        + '<div style="position:absolute;bottom:0;left:0;right:0;background:rgba(0,0,0,0.45);color:#fff;font-size:0.6rem;text-align:center;padding:3px;border-radius:0 0 50px 50px;">изменить</div>';
+                }
+                showMsg('avatar-msg', 'Аватар обновлён!', true);
+            };
+            reader.readAsDataURL(file);
+        };
+
+        function render() {
+            var root = document.getElementById('profile-root');
+            if (!root) return;
+            var initial = (user.name || '?').charAt(0).toUpperCase();
+            var spent = orders.reduce(function(s, o) { return s + (o.total || 0); }, 0);
+            var avatarInner = user.avatar
+                ? '<img src="' + user.avatar + '" style="width:100%;height:100%;border-radius:50%;object-fit:cover;">'
+                : '<span id="profile-initial" style="font-size:2.1rem;font-weight:900;color:#fff;">' + initial + '</span>';
+
+            var html = '';
+
+            
+            html += '<div style="background:linear-gradient(135deg,#ff9800 0%,#f57c00 100%);margin:-1.5rem -1rem 0;padding:2.5rem 1.5rem 5rem;text-align:center;position:relative;overflow:hidden;">';
+            html += '<div style="position:absolute;right:-40px;top:-40px;width:200px;height:200px;background:rgba(255,255,255,0.07);border-radius:50%;pointer-events:none;"></div>';
+            html += '<div style="position:absolute;left:-30px;bottom:-50px;width:150px;height:150px;background:rgba(255,255,255,0.06);border-radius:50%;pointer-events:none;"></div>';
+            html += '<div style="position:relative;z-index:1;">';
+            html += '<div id="avatar-wrap" onclick="pickAvatar()" style="width:90px;height:90px;border-radius:50%;background:rgba(255,255,255,0.22);border:3px solid rgba(255,255,255,0.6);display:inline-flex;align-items:center;justify-content:center;margin-bottom:0.9rem;cursor:pointer;overflow:hidden;position:relative;">'
+                + avatarInner
+                + '<div style="position:absolute;bottom:0;left:0;right:0;background:rgba(0,0,0,0.45);color:#fff;font-size:0.6rem;text-align:center;padding:3px;border-radius:0 0 50px 50px;">изменить</div></div>';
+            html += '<input type="file" id="avatar-file-input" accept="image/*" style="display:none;" onchange="onAvatarChange(this)">';
+            html += '<div id="avatar-msg" class="p-msg" style="color:#4caf50;"></div>';
+            html += '<div id="profile-name-display" style="font-size:1.35rem;font-weight:800;color:#fff;">' + (user.name || '') + '</div>';
+            html += '<div style="color:rgba(255,255,255,0.82);font-size:0.88rem;margin-top:3px;">' + (user.email || '') + '</div>';
+            html += '</div></div>';
+
+            
+            html += '<div style="background:#fff;border-radius:20px;margin:-2.8rem 0 1.2rem;padding:1.4rem 1rem;box-shadow:0 8px 28px rgba(0,0,0,0.10);display:flex;justify-content:space-around;text-align:center;position:relative;">';
+            html += '<div><div style="font-size:1.7rem;font-weight:900;color:#222;">' + orders.length + '</div><div style="font-size:0.74rem;color:#aaa;text-transform:uppercase;letter-spacing:1px;margin-top:2px;">заказов</div></div>';
+            html += '<div style="width:1px;background:#f0f0f0;margin:4px 0;"></div>';
+            html += '<div><div style="font-size:1.7rem;font-weight:900;color:#222;">' + spent.toLocaleString('ru-RU') + '&nbsp;₽</div><div style="font-size:0.74rem;color:#aaa;text-transform:uppercase;letter-spacing:1px;margin-top:2px;">потрачено</div></div>';
+            html += '</div>';
+
+            
+            html += '<div style="background:#fff;border-radius:20px;padding:1.5rem 1.3rem;box-shadow:0 4px 18px rgba(0,0,0,0.07);margin-bottom:1rem;">';
+
+            
+            html += '<div class="p-section-title"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#222" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> Изменить имя</div>';
+            html += '<label class="p-label">Имя</label>';
+            html += '<div style="display:flex;gap:8px;margin-bottom:6px;">';
+            html += '<input id="edit-name-input" type="text" value="' + (user.name || '').replace(/"/g, '&quot;') + '" placeholder="Ваше имя" class="p-field-input">';
+            html += '<button onclick="saveProfileName()" class="p-save-btn">Сохранить</button>';
+            html += '</div>';
+            html += '<div id="name-msg" class="p-msg"></div>';
+
+            
+            html += '<div style="border-top:1px solid #f5f5f5;margin-top:1.2rem;padding-top:1.2rem;">';
+            html += '<div class="p-section-title"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#222" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Сменить пароль</div>';
+            html += '<input id="edit-old-pwd" type="password" placeholder="Текущий пароль" class="p-field-input" style="margin-bottom:8px;">';
+            html += '<input id="edit-new-pwd" type="password" placeholder="Новый пароль (мин. 6 символов)" class="p-field-input" style="margin-bottom:8px;">';
+            html += '<input id="edit-rep-pwd" type="password" placeholder="Повторите новый пароль" class="p-field-input" style="margin-bottom:8px;">';
+            html += '<button onclick="saveProfilePassword()" class="p-save-btn-full">Сменить пароль</button>';
+            html += '<div id="pwd-msg" class="p-msg"></div>';
+            html += '</div>';
+
+            html += '</div>'; 
+
+            
+            html += '<button onclick="logoutUser(event)" class="profile-logout-btn">Выйти из аккаунта</button>';
+
+            
+            html += '<div style="font-size:1.15rem;font-weight:800;margin:1.5rem 0 0.9rem;display:flex;align-items:center;gap:8px;"><span style="color:#ff9800;font-size:1.25rem;">📦</span> Мои заказы</div>';
+            if (orders.length === 0) {
+                html += '<div style="background:#fff;border-radius:18px;padding:2.5rem 1.5rem;text-align:center;box-shadow:0 4px 18px rgba(0,0,0,0.06);">';
+                html += '<div style="font-size:3.2rem;margin-bottom:0.8rem;">🐾</div>';
+                html += '<div style="font-size:1.05rem;font-weight:800;color:#333;margin-bottom:0.4rem;">Заказов пока нет</div>';
+                html += '<div style="color:#aaa;font-size:0.88rem;margin-bottom:1.4rem;">Оформите свой первый заказ в каталоге</div>';
+                html += '<a href="all-categories.html" style="display:inline-block;background:#ff9800;color:#fff;padding:11px 28px;border-radius:14px;font-weight:800;text-decoration:none;font-size:0.95rem;">В каталог</a>';
+                html += '</div>';
+            } else {
+                orders.slice().reverse().forEach(function(order) {
+                    var st = statusInfo(order.status);
+                    html += '<div style="background:#fff;border-radius:18px;padding:1.2rem 1.3rem;margin-bottom:1rem;box-shadow:0 4px 16px rgba(0,0,0,0.07);border-left:4px solid #ff9800;">';
+                    html += '<div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:0.5rem;">';
+                    html += '<div><div style="font-weight:800;font-size:1rem;">Заказ #' + order.id + '</div>';
+                    html += '<div style="color:#aaa;font-size:0.8rem;margin-top:2px;">' + order.date + ' · ' + delivLabel(order.deliveryType) + '</div></div>';
+                    html += '<div style="font-weight:900;font-size:1.05rem;color:#ff9800;white-space:nowrap;">' + (order.total || 0).toLocaleString('ru-RU') + ' ₽</div>';
+                    html += '</div>';
+                    if (order.items && order.items.length > 0) {
+                        html += '<div style="border-top:1px solid #f7f7f7;padding-top:0.55rem;margin-bottom:0.6rem;">';
+                        order.items.slice(0, 3).forEach(function(item) {
+                            html += '<div style="font-size:0.83rem;color:#555;padding:2px 0">· ' + item.title + (item.qty > 1 ? ' × ' + item.qty : '') + '</div>';
+                        });
+                        if (order.items.length > 3) html += '<div style="font-size:0.8rem;color:#ccc;">и ещё ' + (order.items.length - 3) + '&nbsp;товара...</div>';
+                        html += '</div>';
+                    }
+                    html += '<span style="display:inline-block;background:' + st.bg + ';color:' + st.color + ';padding:4px 13px;border-radius:20px;font-size:0.79rem;font-weight:700;">' + st.label + '</span>';
+                    html += '</div>';
+                });
+            }
+
+            root.innerHTML = html;
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', render);
+        } else {
+            render();
+        }
+    }());
+    </script>
+    
+    
+    
+
+    
+    
+        <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-col">
+                <h4 class="footer-title">О компании</h4>
+                <ul class="footer-links">
+                    <li><a href="new.html">Акции</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4 class="footer-title">Каталог</h4>
+                <ul class="footer-links">
+                    <li><a href="dog-food.html">Корм для собак</a></li>
+                    <li><a href="cat-food.html">Корм для кошек</a></li>
+                    <li><a href="rabbit-food.html">Корм для кроликов</a></li>
+                    <li><a href="all-categories.html">Все категории</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <div class="footer-socials">
+                    <h4 class="footer-title">Мы на маркетплейсах</h4>
+                    <div class="social-icons">
+                        <a href="#" class="social-link" aria-label="OZON"><img src="../assets/images/icon/ozon.webp" alt="OZON"></a>
+                        <a href="#" class="social-link" aria-label="Wildberries"><img src="../assets/images/icon/wb.webp" alt="WB"></a>
+                    </div>
+                </div>
+                <div class="footer-socials">
+                    <h4 class="footer-title">Оставайтесь на связи</h4>
+                    <div class="social-icons">
+                        <a href="#" class="social-link" aria-label="ВКонтакте"><img src="../assets/images/icon/vk.webp" alt="VK"></a>
+                        <a href="#" class="social-link" aria-label="Telegram"><img src="../assets/images/icon/tg.webp" alt="TG"></a>
+                    </div>
+                </div>
+                <div class="footer-schedule">
+                    <h4 class="footer-title">Режим работы</h4>
+                    <p>Пн - Пт: 09:00 - 18:00</p>
+                    <p>Сб - Вс: Выходной</p>
+                </div>
+            </div>
+            <div class="footer-col footer-contact-col">
+                <h4 class="footer-title">Наши контакты</h4>
+                <ul class="footer-contact-info">
+                    <li><span class="ico">📞</span> +7 (999) 000-00-00</li>
+                    <li><span class="ico">📍</span> г. Москва</li>
+                    <li><span class="ico">✉️</span> info@zveropolis.ru</li>
+                </ul>
+                <a href="#" class="btn-order-call" onclick="openContactModal(); return false;">Заказать звонок</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>2026 &copy; «Зверополис» Все права защищены.</p>
+        </div>
+    </footer>
+
+<script src="../js/main.js"></script>
+
+    
+    
+
+</body>
+</html>

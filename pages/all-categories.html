@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Зверополис - зоомагазин широкого профиля</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    
+</head>
+<body>
+
+    
+    
+    <header class="site-header" id="site-header">
+        <div class="header-left">
+            <div class="burger-icon" onclick="toggleMenu()">
+                <span></span><span></span><span></span>
+            </div>
+            <div class="header-logo">
+                <a href="../index.html"><img src="../assets/images/logo/logo.webp" alt="Логотип"></a>
+            </div>
+        </div>
+        <div class="header-actions">
+            <button class="header-icon-btn" onclick="toggleSearch()" aria-label="Поиск">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            </button>
+            <a href="favorites.html" class="header-icon-btn" aria-label="Избранное">
+                <img src="../assets/images/icon/favourite.webp" alt="Избранное">
+            </a>
+            <a href="cart.html" class="header-icon-btn header-cart-btn" aria-label="Корзина">
+                <img src="../assets/images/icon/shopping_сart.webp" alt="Корзина">
+                <span class="cart-badge">0</span>
+            </a>
+        </div>
+    </header>
+
+    
+    <div class="search-bar-wrap" id="search-bar-wrap">
+        <input type="text" class="search-input" placeholder="Поиск по товарам...">
+        <button class="search-submit" aria-label="Найти">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
+    </div>
+
+    
+    <div class="burger-overlay" id="burger-overlay" onclick="toggleMenu()"></div>
+    <nav class="burger-menu" id="burger-menu">
+        <div class="burger-header">
+            <div class="burger-auth">
+                <a href="login.html">Войти</a>
+                <span>|</span>
+                <a href="register.html">Регистрация</a>
+            </div>
+            <button onclick="toggleMenu()" class="burger-close">&times;</button>
+        </div>
+        <div class="burger-categories">
+            <a href="cat-food.html" class="burger-category">
+                <img src="../assets/images/icon/cat.webp" alt="Корм для кошек" class="burger-cat-icon">
+                <span>Корм для кошек</span>
+                <span class="burger-arrow">›</span>
+            </a>
+            <a href="dog-food.html" class="burger-category">
+                <img src="../assets/images/icon/dog.webp" alt="Корм для собак" class="burger-cat-icon">
+                <span>Корм для собак</span>
+                <span class="burger-arrow">›</span>
+            </a>
+            <a href="rabbit-food.html" class="burger-category">
+                <img src="../assets/images/icon/rabbit.webp" alt="Корм для кроликов" class="burger-cat-icon">
+                <span>Корм для кроликов</span>
+                <span class="burger-arrow">›</span>
+            </a>
+            <a href="all-categories.html" class="burger-category burger-all-cats">
+                <img src="../assets/images/icon/vse_categorii.webp" alt="Все категории" class="burger-cat-icon">
+                <span>Все категории</span>
+            </a>
+        </div>
+        <div class="burger-links">
+            <a href="new.html">АКЦИИ</a>
+            <a href="profile.html">ЛИЧНЫЙ КАБИНЕТ</a>
+            <a href="admin.html">АДМИН-ПАНЕЛЬ</a>
+        </div>
+        <div class="burger-contacts">
+            <div class="burger-phone">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ff9800" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.35h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9a16 16 0 0 0 6 6l.94-.94a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                <span>+7 (999) 000-00-00</span>
+            </div>
+            <div class="burger-hours">Пн – Пт: 09:00 – 18:00<br>Сб – Вс: Выходной</div>
+            <button type="button" class="burger-call-btn" onclick="openContactModal()">СВЯЗАТЬСЯ С НАМИ</button>
+        </div>
+    </nav>
+
+    
+
+<div id="cat-modal" style="display:none;position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,0.5);align-items:center;justify-content:center;">
+    <div style="background:#fff;border-radius:20px;padding:30px;width:700px;max-width:94%;max-height:85vh;overflow-y:auto;position:relative;">
+        <button onclick="closeCatModal()" style="position:absolute;right:18px;top:18px;background:none;border:none;font-size:1.6rem;cursor:pointer;color:#888;">&times;</button>
+        <h2 id="cat-modal-title" style="font-size:1.4rem;font-weight:800;margin:0 0 24px 0;"></h2>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px;" id="cat-modal-cards"></div>
+    </div>
+</div>
+
+<main style="padding: 120px 20px 60px 20px; max-width: 1200px; margin: 0 auto;">
+    <h1 style="font-size: 2.2rem; font-weight: 800; text-align: center; margin-bottom: 10px;">Все категории</h1>
+    <p style="text-align: center; color: #888; margin-bottom: 30px; font-size: 1rem;">Товары для всех домашних животных</p>
+
+    
+    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:40px;">
+        <button class="cat-tab active" data-section="all" onclick="filterSection('all',this)" style="padding:10px 24px;border-radius:25px;border:none;background:#ff9800;color:#fff;font-weight:700;cursor:pointer;font-size:0.95rem;">Все категории</button>
+        <button class="cat-tab" data-section="dogs" onclick="filterSection('dogs',this)" style="padding:10px 22px;border-radius:25px;border:2px solid #eee;background:#fff;color:#444;font-weight:700;cursor:pointer;font-size:0.95rem;display:flex;align-items:center;gap:8px;"><img src="../assets/images/icon/dog.webp" style="width:22px;height:22px;object-fit:contain;">Собаки</button>
+        <button class="cat-tab" data-section="cats" onclick="filterSection('cats',this)" style="padding:10px 22px;border-radius:25px;border:2px solid #eee;background:#fff;color:#444;font-weight:700;cursor:pointer;font-size:0.95rem;display:flex;align-items:center;gap:8px;"><img src="../assets/images/icon/cat.webp" style="width:22px;height:22px;object-fit:contain;">Кошки</button>
+        <button class="cat-tab" data-section="rabbits" onclick="filterSection('rabbits',this)" style="padding:10px 22px;border-radius:25px;border:2px solid #eee;background:#fff;color:#444;font-weight:700;cursor:pointer;font-size:0.95rem;display:flex;align-items:center;gap:8px;"><img src="../assets/images/icon/rabbit.webp" style="width:22px;height:22px;object-fit:contain;">Кролики</button>
+    </div>
+
+    
+    <div class="animal-section" data-animal="dogs" style="margin-bottom:60px;">
+        <div style="display:flex;align-items:center;gap:14px;margin-bottom:24px;padding-bottom:14px;border-bottom:3px solid #ff9800;">
+            <img src="../assets/images/icon/dog.webp" alt="Собаки" style="width:40px;height:40px;object-fit:contain;">
+            <h2 style="font-size:1.6rem;font-weight:800;color:#222;margin:0;">Для собак</h2>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:16px;">
+            
+            <a href="dog-food.html" style="text-decoration:none;border-radius:16px;overflow:hidden;box-shadow:0 3px 14px rgba(0,0,0,0.07);background:#fff;display:flex;flex-direction:row;align-items:stretch;transition:transform 0.2s,box-shadow 0.2s;" onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 8px 24px rgba(255,152,0,0.18)'" onmouseout="this.style.transform='';this.style.boxShadow='0 3px 14px rgba(0,0,0,0.07)'">
+                <div style="width:120px;min-width:120px;background:#f5f5f5;display:flex;align-items:center;justify-content:center;overflow:hidden;">
+                    <img src="../assets/images/product/dog-korm/oblozhka.webp" alt="Корм для собак" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none';this.parentNode.style.background='linear-gradient(135deg,#ffe0b2,#ffcc80)'">
+                </div>
+                <div style="padding:18px 20px;display:flex;flex-direction:column;justify-content:center;">
+                    <div style="font-weight:800;font-size:1rem;color:#222;margin-bottom:5px;">Корм</div>
+                    <div style="font-size:0.82rem;color:#999;">Сухой, влажный, лакомства</div>
+                    <div style="margin-top:10px;font-size:0.82rem;color:#ff9800;font-weight:700;">Смотреть →</div>
+                </div>
+            </a>
+            
+            <div onclick="openCatModal('Игрушки для собак','dog-toys')" style="cursor:pointer;border-radius:16px;overflow:hidden;box-shadow:0 3px 14px rgba(0,0,0,0.07);background:#fff;display:flex;flex-direction:row;align-items:stretch;transition:transform 0.2s,box-shadow 0.2s;" onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 8px 24px rgba(255,152,0,0.18)'" onmouseout="this.style.transform='';this.style.boxShadow='0 3px 14px rgba(0,0,0,0.07)'">
+                <div style="width:120px;min-width:120px;background:#f5f5f5;display:flex;align-items:center;justify-content:center;overflow:hidden;">
+                    <img src="../assets/images/product/dog-igrushki/oblozhka.webp" alt="Игрушки для собак" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none';this.parentNode.style.background='linear-gradient(135deg,#e8f5e9,#c8e6c9)'">
+                </div>
+                <div style="padding:18px 20px;display:flex;flex-direction:column;justify-content:center;">
+                    <div style="font-weight:800;font-size:1rem;color:#222;margin-bottom:5px;">Игрушки</div>
+                    <div style="font-size:0.82rem;color:#999;">Мячи, канаты, пищалки</div>
+                    <div style="margin-top:10px;font-size:0.82rem;color:#ff9800;font-weight:700;">Смотреть →</div>
+                </div>
+            </div>
+            
+            <div onclick="openCatModal('Ошейники и поводки','dog-collars')" style="cursor:pointer;border-radius:16px;overflow:hidden;box-shadow:0 3px 14px rgba(0,0,0,0.07);background:#fff;display:flex;flex-direction:row;align-items:stretch;transition:transform 0.2s,box-shadow 0.2s;" onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 8px 24px rgba(255,152,0,0.18)'" onmouseout="this.style.transform='';this.style.boxShadow='0 3px 14px rgba(0,0,0,0.07)'">
+                <div style="width:120px;min-width:120px;background:#f5f5f5;display:flex;align-items:center;justify-content:center;overflow:hidden;">
+                    <img src="../assets/images/product/dog-osheiniki/oblozhka.webp" alt="Ошейники" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none';this.parentNode.style.background='linear-gradient(135deg,#e3f2fd,#bbdefb)'">
+                </div>
+                <div style="padding:18px 20px;display:flex;flex-direction:column;justify-content:center;">
+                    <div style="font-weight:800;font-size:1rem;color:#222;margin-bottom:5px;">Ошейники и поводки</div>
+                    <div style="font-size:0.82rem;color:#999;">Шлейки, рулетки, карабины</div>
+                    <div style="margin-top:10px;font-size:0.82rem;color:#ff9800;font-weight:700;">Смотреть →</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+    <div class="animal-section" data-animal="cats" style="margin-bottom:60px;">
+        <div style="display:flex;align-items:center;gap:14px;margin-bottom:24px;padding-bottom:14px;border-bottom:3px solid #ff9800;">
+            <img src="../assets/images/icon/cat.webp" alt="Кошки" style="width:40px;height:40px;object-fit:contain;">
+            <h2 style="font-size:1.6rem;font-weight:800;color:#222;margin:0;">Для кошек</h2>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:16px;">
+            
+            <a href="cat-food.html" style="text-decoration:none;border-radius:16px;overflow:hidden;box-shadow:0 3px 14px rgba(0,0,0,0.07);background:#fff;display:flex;flex-direction:row;align-items:stretch;transition:transform 0.2s,box-shadow 0.2s;" onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 8px 24px rgba(255,152,0,0.18)'" onmouseout="this.style.transform='';this.style.boxShadow='0 3px 14px rgba(0,0,0,0.07)'">
+                <div style="width:120px;min-width:120px;background:#f5f5f5;display:flex;align-items:center;justify-content:center;overflow:hidden;">
+                    <img src="../assets/images/product/cat-korm/oblozhka.webp" alt="Корм для кошек" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none';this.parentNode.style.background='linear-gradient(135deg,#ffe0b2,#ffcc80)'">
+                </div>
+                <div style="padding:18px 20px;display:flex;flex-direction:column;justify-content:center;">
+                    <div style="font-weight:800;font-size:1rem;color:#222;margin-bottom:5px;">Корм</div>
+                    <div style="font-size:0.82rem;color:#999;">Сухой, влажный, лакомства</div>
+                    <div style="margin-top:10px;font-size:0.82rem;color:#ff9800;font-weight:700;">Смотреть →</div>
+                </div>
+            </a>
+            
+            <div onclick="openCatModal('Игрушки для кошек','cat-toys')" style="cursor:pointer;border-radius:16px;overflow:hidden;box-shadow:0 3px 14px rgba(0,0,0,0.07);background:#fff;display:flex;flex-direction:row;align-items:stretch;transition:transform 0.2s,box-shadow 0.2s;" onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 8px 24px rgba(255,152,0,0.18)'" onmouseout="this.style.transform='';this.style.boxShadow='0 3px 14px rgba(0,0,0,0.07)'">
+                <div style="width:120px;min-width:120px;background:#f5f5f5;display:flex;align-items:center;justify-content:center;overflow:hidden;">
+                    <img src="../assets/images/product/cat-igrushki/oblozhka.webp" alt="Игрушки для кошек" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none';this.parentNode.style.background='linear-gradient(135deg,#e8f5e9,#c8e6c9)'">
+                </div>
+                <div style="padding:18px 20px;display:flex;flex-direction:column;justify-content:center;">
+                    <div style="font-weight:800;font-size:1rem;color:#222;margin-bottom:5px;">Игрушки</div>
+                    <div style="font-size:0.82rem;color:#999;">Дразнилки, мышки, мячики</div>
+                    <div style="margin-top:10px;font-size:0.82rem;color:#ff9800;font-weight:700;">Смотреть →</div>
+                </div>
+            </div>
+            
+            <div onclick="openCatModal('Когтеточки','cat-scratch')" style="cursor:pointer;border-radius:16px;overflow:hidden;box-shadow:0 3px 14px rgba(0,0,0,0.07);background:#fff;display:flex;flex-direction:row;align-items:stretch;transition:transform 0.2s,box-shadow 0.2s;" onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 8px 24px rgba(255,152,0,0.18)'" onmouseout="this.style.transform='';this.style.boxShadow='0 3px 14px rgba(0,0,0,0.07)'">
+                <div style="width:120px;min-width:120px;background:#f5f5f5;display:flex;align-items:center;justify-content:center;overflow:hidden;">
+                    <img src="../assets/images/product/cat-kogtetochki/oblozhka.webp" alt="Когтеточки" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none';this.parentNode.style.background='linear-gradient(135deg,#e3f2fd,#bbdefb)'">
+                </div>
+                <div style="padding:18px 20px;display:flex;flex-direction:column;justify-content:center;">
+                    <div style="font-weight:800;font-size:1rem;color:#222;margin-bottom:5px;">Когтеточки</div>
+                    <div style="font-size:0.82rem;color:#999;">Столбики, угловые, комплексы</div>
+                    <div style="margin-top:10px;font-size:0.82rem;color:#ff9800;font-weight:700;">Смотреть →</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+    <div class="animal-section" data-animal="rabbits" style="margin-bottom:60px;">
+        <div style="display:flex;align-items:center;gap:14px;margin-bottom:24px;padding-bottom:14px;border-bottom:3px solid #ff9800;">
+            <img src="../assets/images/icon/rabbit.webp" alt="Кролики" style="width:40px;height:40px;object-fit:contain;">
+            <h2 style="font-size:1.6rem;font-weight:800;color:#222;margin:0;">Для кроликов</h2>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:16px;">
+            
+            <a href="rabbit-food.html" style="text-decoration:none;border-radius:16px;overflow:hidden;box-shadow:0 3px 14px rgba(0,0,0,0.07);background:#fff;display:flex;flex-direction:row;align-items:stretch;transition:transform 0.2s,box-shadow 0.2s;" onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 8px 24px rgba(255,152,0,0.18)'" onmouseout="this.style.transform='';this.style.boxShadow='0 3px 14px rgba(0,0,0,0.07)'">
+                <div style="width:120px;min-width:120px;background:#f5f5f5;display:flex;align-items:center;justify-content:center;overflow:hidden;">
+                    <img src="../assets/images/product/rabbit-korm/oblozhka.webp" alt="Корм для кроликов" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none';this.parentNode.style.background='linear-gradient(135deg,#ffe0b2,#ffcc80)'">
+                </div>
+                <div style="padding:18px 20px;display:flex;flex-direction:column;justify-content:center;">
+                    <div style="font-weight:800;font-size:1rem;color:#222;margin-bottom:5px;">Корм</div>
+                    <div style="font-size:0.82rem;color:#999;">Гранулы, сено, лакомства</div>
+                    <div style="margin-top:10px;font-size:0.82rem;color:#ff9800;font-weight:700;">Смотреть →</div>
+                </div>
+            </a>
+            
+            <div onclick="openCatModal('Игрушки для кроликов','rabbit-toys')" style="cursor:pointer;border-radius:16px;overflow:hidden;box-shadow:0 3px 14px rgba(0,0,0,0.07);background:#fff;display:flex;flex-direction:row;align-items:stretch;transition:transform 0.2s,box-shadow 0.2s;" onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 8px 24px rgba(255,152,0,0.18)'" onmouseout="this.style.transform='';this.style.boxShadow='0 3px 14px rgba(0,0,0,0.07)'">
+                <div style="width:120px;min-width:120px;background:#f5f5f5;display:flex;align-items:center;justify-content:center;overflow:hidden;">
+                    <img src="../assets/images/product/rabbit-igrushki/oblozhka.webp" alt="Игрушки для кроликов" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none';this.parentNode.style.background='linear-gradient(135deg,#e8f5e9,#c8e6c9)'">
+                </div>
+                <div style="padding:18px 20px;display:flex;flex-direction:column;justify-content:center;">
+                    <div style="font-weight:800;font-size:1rem;color:#222;margin-bottom:5px;">Игрушки</div>
+                    <div style="font-size:0.82rem;color:#999;">Тоннели, грызунки, мячики</div>
+                    <div style="margin-top:10px;font-size:0.82rem;color:#ff9800;font-weight:700;">Смотреть →</div>
+                </div>
+            </div>
+            
+            <div onclick="openCatModal('Клетки и аксессуары','rabbit-cages')" style="cursor:pointer;border-radius:16px;overflow:hidden;box-shadow:0 3px 14px rgba(0,0,0,0.07);background:#fff;display:flex;flex-direction:row;align-items:stretch;transition:transform 0.2s,box-shadow 0.2s;" onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 8px 24px rgba(255,152,0,0.18)'" onmouseout="this.style.transform='';this.style.boxShadow='0 3px 14px rgba(0,0,0,0.07)'">
+                <div style="width:120px;min-width:120px;background:#f5f5f5;display:flex;align-items:center;justify-content:center;overflow:hidden;">
+                    <img src="../assets/images/product/rabbit-kleetki/oblozhka.webp" alt="Клетки" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none';this.parentNode.style.background='linear-gradient(135deg,#e3f2fd,#bbdefb)'">
+                </div>
+                <div style="padding:18px 20px;display:flex;flex-direction:column;justify-content:center;">
+                    <div style="font-weight:800;font-size:1rem;color:#222;margin-bottom:5px;">Клетки и аксессуары</div>
+                    <div style="font-size:0.82rem;color:#999;">Вольеры, поилки, подстилки</div>
+                    <div style="margin-top:10px;font-size:0.82rem;color:#ff9800;font-weight:700;">Смотреть →</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<script>
+    
+    function filterSection(val, btn) {
+        document.querySelectorAll('.cat-tab').forEach(function(b) {
+            b.style.background = '#fff';
+            b.style.color = '#444';
+            b.style.border = '2px solid #eee';
+        });
+        btn.style.background = '#ff9800';
+        btn.style.color = '#fff';
+        btn.style.border = '2px solid #ff9800';
+
+        document.querySelectorAll('.animal-section').forEach(function(sec) {
+            sec.style.display = (val === 'all' || sec.dataset.animal === val) ? 'block' : 'none';
+        });
+    }
+
+    
+    var catProducts = {
+        'dog-toys': [
+            {name:'Мяч резиновый для собак', price:'349 ₽', img:'../assets/images/product/dog-igrushki/resinovi_myach.webp'},
+            {name:'Канат-игрушка для собак', price:'249 ₽', img:'../assets/images/product/dog-igrushki/kanat.webp'},
+            {name:'Пищалка-утка', price:'199 ₽', img:'../assets/images/product/dog-igrushki/utka.webp'},
+            {name:'Интерактивная игрушка-диспенсер', price:'599 ₽', img:'../assets/images/product/dog-igrushki/interactive_dispenser.webp'}
+        ],
+        'dog-collars': [
+            {name:'Ошейник нейлоновый с пряжкой', price:'299 ₽', img:'../assets/images/product/dog-osheiniki/neylonovi.webp'},
+            {name:'Поводок-рулетка 5м', price:'549 ₽', img:'../assets/images/product/dog-osheiniki/ruletka.webp'},
+            {name:'Шлейка мягкая для собак', price:'699 ₽', img:'../assets/images/product/dog-osheiniki/shleika_myagkaya.webp'},
+            {name:'Поводок кожаный 120 см', price:'850 ₽', img:'../assets/images/product/dog-osheiniki/kozhani.webp'}
+        ],
+        'cat-toys': [
+            {name:'Дразнилка с перьями', price:'149 ₽', img:'../assets/images/product/cat-igrushki/draznilka.webp'},
+            {name:'Мышка меховая', price:'89 ₽', img:'../assets/images/product/cat-igrushki/mish.webp'},
+            {name:'Мяч-погремушка', price:'119 ₽', img:'../assets/images/product/cat-igrushki/myach-pogremushka.webp'},
+            {name:'Лазерная указка', price:'199 ₽', img:'../assets/images/product/cat-igrushki/lazer.webp'}
+        ],
+        'cat-scratch': [
+            {name:'Когтеточка-столбик джут', price:'499 ₽', img:'../assets/images/product/cat-kogtetochki/zhgut.webp'},
+            {name:'Угловая когтеточка', price:'349 ₽', img:'../assets/images/product/cat-kogtetochki/uglovaya.webp'},
+            {name:'Комплекс с лежанкой', price:'1299 ₽', img:'../assets/images/product/cat-kogtetochki/komplex.webp'},
+            {name:'Когтеточка на дверь', price:'279 ₽', img:'../assets/images/product/cat-kogtetochki/na_dver.webp'}
+        ],
+        'rabbit-toys': [
+            {name:'Тоннель для кроликов', price:'399 ₽', img:'../assets/images/product/rabbit-igrushki/tonnel.webp'},
+            {name:'Грызунок деревянный', price:'129 ₽', img:'../assets/images/product/rabbit-igrushki/grizunlk.webp'},
+            {name:'Мячик из сена', price:'99 ₽', img:'../assets/images/product/rabbit-igrushki/myachik_seno.webp'},
+            {name:'Домик-норка', price:'699 ₽', img:'../assets/images/product/rabbit-igrushki/norka.webp'}
+        ],
+        'rabbit-cages': [
+            {name:'Клетка для кроликов 100×60', price:'2499 ₽', img:'../assets/images/product/rabbit-kleetki/kletka100-60.webp'},
+            {name:'Поилка вакуумная 500 мл', price:'199 ₽', img:'../assets/images/product/rabbit-kleetki/poilka.webp'},
+            {name:'Подстилка кукурузная 10 л', price:'349 ₽', img:'../assets/images/product/rabbit-kleetki/podstilka_kukuruz.webp'},
+            {name:'Переноска пластиковая', price:'899 ₽', img:'../assets/images/product/rabbit-kleetki/perenoska.webp'}
+        ]
+    };
+
+    function openCatModal(title, key) {
+        var products = catProducts[key] || [];
+        document.getElementById('cat-modal-title').textContent = title;
+        var html = '';
+        products.forEach(function(p) {
+            html += '<div class="product-card" style="border-radius:14px;box-shadow:0 3px 12px rgba(0,0,0,0.07);background:#fff;display:flex;flex-direction:row;align-items:stretch;overflow:hidden;cursor:pointer;transition:box-shadow 0.2s;" onclick="window.location.href=\'card.html\'">'
+                + '<div style="width:90px;min-width:90px;background:#f5f5f5;display:flex;align-items:center;justify-content:center;overflow:hidden;">'
+                + '<img src="' + (p.img || '../assets/images/product/dog-korm/oblozhka.webp') + '" alt="" style="max-height:80px;max-width:80px;object-fit:contain;">'
+                + '</div>'
+                + '<div style="padding:12px 14px;display:flex;flex-direction:column;justify-content:center;flex:1;min-width:0;">'
+                + '<h3 style="font-size:0.88rem;font-weight:700;color:#222;margin:0 0 6px 0;line-height:1.3;">' + p.name + '</h3>'
+                + '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">'
+                + '<span style="font-weight:800;color:#222;font-size:1rem;">' + p.price + '</span>'
+                + '<div style="display:flex;align-items:center;gap:8px;">'
+                + '<svg onclick="event.stopPropagation();toggleFav(this)" data-fav="false" class="fav-btn" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#bbb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="cursor:pointer;flex-shrink:0;"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>'
+                + '<div style="background:#ff9800;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;" onclick="event.stopPropagation();addToCart(this)">'
+                + '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>'
+                + '</div></div></div></div></div>';
+        });
+        document.getElementById('cat-modal-cards').innerHTML = html;
+        document.getElementById('cat-modal').style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeCatModal() {
+        document.getElementById('cat-modal').style.display = 'none';
+        document.body.style.overflow = '';
+    }
+
+    document.getElementById('cat-modal').addEventListener('click', function(e) {
+        if (e.target === this) closeCatModal();
+    });
+</script>
+
+        <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-col">
+                <h4 class="footer-title">О компании</h4>
+                <ul class="footer-links">
+                    <li><a href="new.html">Акции</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4 class="footer-title">Каталог</h4>
+                <ul class="footer-links">
+                    <li><a href="dog-food.html">Корм для собак</a></li>
+                    <li><a href="cat-food.html">Корм для кошек</a></li>
+                    <li><a href="rabbit-food.html">Корм для кроликов</a></li>
+                    <li><a href="all-categories.html">Все категории</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <div class="footer-socials">
+                    <h4 class="footer-title">Мы на маркетплейсах</h4>
+                    <div class="social-icons">
+                        <a href="#" class="social-link" aria-label="OZON"><img src="../assets/images/icon/ozon.webp" alt="OZON"></a>
+                        <a href="#" class="social-link" aria-label="Wildberries"><img src="../assets/images/icon/wb.webp" alt="WB"></a>
+                    </div>
+                </div>
+                <div class="footer-socials">
+                    <h4 class="footer-title">Оставайтесь на связи</h4>
+                    <div class="social-icons">
+                        <a href="#" class="social-link" aria-label="ВКонтакте"><img src="../assets/images/icon/vk.webp" alt="VK"></a>
+                        <a href="#" class="social-link" aria-label="Telegram"><img src="../assets/images/icon/tg.webp" alt="TG"></a>
+                    </div>
+                </div>
+                <div class="footer-schedule">
+                    <h4 class="footer-title">Режим работы</h4>
+                    <p>Пн - Пт: 09:00 - 18:00</p>
+                    <p>Сб - Вс: Выходной</p>
+                </div>
+            </div>
+            <div class="footer-col footer-contact-col">
+                <h4 class="footer-title">Наши контакты</h4>
+                <ul class="footer-contact-info">
+                    <li><span class="ico">📞</span> +7 (999) 000-00-00</li>
+                    <li><span class="ico">📍</span> г. Москва</li>
+                    <li><span class="ico">✉️</span> info@zveropolis.ru</li>
+                </ul>
+                <a href="#" class="btn-order-call" onclick="openContactModal(); return false;">Заказать звонок</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>2026 &copy; «Зверополис» Все права защищены.</p>
+        </div>
+    </footer>
+
+<script src="../js/main.js"></script>
+</body>
+</html>

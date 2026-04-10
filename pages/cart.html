@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Корзина | Зверополис</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body style="display: flex; flex-direction: column; min-height: 100vh; padding-top: 70px;">
+
+    
+    <header class="site-header" id="site-header">
+        <div class="header-left">
+            <div class="burger-icon" onclick="toggleMenu()">
+                <span></span><span></span><span></span>
+            </div>
+            <div class="header-logo">
+                <a href="../index.html"><img src="../assets/images/logo/logo.webp" alt="Логотип"></a>
+            </div>
+        </div>
+        <div class="header-actions">
+            <button class="header-icon-btn" onclick="toggleSearch()" aria-label="Поиск">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            </button>
+            <a href="favorites.html" class="header-icon-btn" aria-label="Избранное">
+                <img src="../assets/images/icon/favourite.webp" alt="Избранное">
+            </a>
+            <a href="cart.html" class="header-icon-btn header-cart-btn" aria-label="Корзина">
+                <img src="../assets/images/icon/shopping_сart.webp" alt="Корзина">
+                <span class="cart-badge">0</span>
+            </a>
+        </div>
+    </header>
+
+    
+    <div class="search-bar-wrap" id="search-bar-wrap">
+        <input type="text" class="search-input" placeholder="Поиск по товарам...">
+        <button class="search-submit" aria-label="Найти">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
+    </div>
+
+    
+    <div class="burger-overlay" id="burger-overlay" onclick="toggleMenu()"></div>
+    <nav class="burger-menu" id="burger-menu">
+        <div class="burger-header">
+            <div class="burger-auth">
+                <a href="login.html">Войти</a>
+                <span>|</span>
+                <a href="register.html">Регистрация</a>
+            </div>
+            <button onclick="toggleMenu()" class="burger-close">&times;</button>
+        </div>
+        <div class="burger-categories">
+            <a href="cat-food.html" class="burger-category">
+                <img src="../assets/images/icon/cat.webp" alt="Товары для кошек" class="burger-cat-icon">
+                <span>Товары для кошек</span>
+                <span class="burger-arrow">›</span>
+            </a>
+            <a href="dog-food.html" class="burger-category">
+                <img src="../assets/images/icon/dog.webp" alt="Товары для собак" class="burger-cat-icon">
+                <span>Товары для собак</span>
+                <span class="burger-arrow">›</span>
+            </a>
+            <a href="rabbit-food.html" class="burger-category">
+                <img src="../assets/images/icon/rabbit.webp" alt="Корм для кроликов" class="burger-cat-icon">
+                <span>Корм для кроликов</span>
+                <span class="burger-arrow">›</span>
+            </a>
+            <a href="all-categories.html" class="burger-category burger-all-cats">
+                <img src="../assets/images/icon/vse_categorii.webp" alt="Все категории" class="burger-cat-icon">
+                <span>Все категории</span>
+            </a>
+        </div>
+        <div class="burger-links">
+            <a href="new.html">АКЦИИ</a>
+            <a href="profile.html">ЛИЧНЫЙ КАБИНЕТ</a>
+            <a href="admin.html">АДМИН-ПАНЕЛЬ</a>
+        </div>
+        <div class="burger-contacts">
+            <div class="burger-phone">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ff9800" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.35h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9a16 16 0 0 0 6 6l.94-.94a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                <span>+7 (999) 000-00-00</span>
+            </div>
+            <div class="burger-hours">Пн – Пт: 09:00 – 18:00<br>Сб – Вс: Выходной</div>
+            <button type="button" class="burger-call-btn" onclick="openContactModal()">СВЯЗАТЬСЯ С НАМИ</button>
+        </div>
+    </nav>
+
+    
+    
+
+    
+    
+    
+    <main style="flex: 1; padding: 1.5rem 1rem;">
+
+        <h1 class="fade-in" style="font-size: 1.8rem; margin-bottom: 1.2rem;">Корзина</h1>
+        <div class="cart-items-container"></div>
+        <div class="cart-total fade-in delay-2" style="background: var(--white); padding: 1.5rem; border-radius: var(--radius); margin-top: 1.5rem; box-shadow: var(--shadow-md); border-top: 4px solid var(--primary-color);">
+            <h2 style="font-size: 1.4rem; margin-bottom: 1rem;">Сумма заказа</h2>
+            <div class="cart-row" style="display: flex; justify-content: space-between; margin-bottom: 0.8rem;"><span id="cart-total-count">Товары (0)</span><span class="cart-total-price">0 ₽</span></div>
+            <div class="cart-row bold" style="display: flex; justify-content: space-between; font-size: 1.4rem; font-weight: 800; border-top: 1px dashed var(--border-color); padding-top: 1rem; margin-top: 1rem; margin-bottom: 1.5rem;"><span>Итого:</span><span class="cart-total-price" style="color:var(--primary-color);">0 ₽</span></div>
+            <button class="btn" onclick="openOrderModal()" style="width: 100%; margin-bottom: 10px;">Заказать</button>
+            <button onclick="clearCart()" class="btn" style="width: 100%; background: transparent; color: #D94625; border: 1px solid #D94625;">Очистить корзину</button>
+        </div>
+    
+    </main>
+    
+    
+    
+
+    
+    <div id="order-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.55); z-index: 9999; align-items: center; justify-content: center; padding: 20px; box-sizing: border-box;" onclick="if(event.target===this) closeOrderModal()">
+        <div id="order-modal-inner" style="background: #fff; border-radius: 20px; width: 100%; max-width: 520px; position: relative; max-height: 92vh; overflow-y: auto; overflow-x: hidden; box-shadow: 0 20px 60px rgba(0,0,0,0.25);">
+            <div style="background: #ff9800; padding: 22px 28px 18px; border-radius: 20px 20px 0 0; position: sticky; top: 0; z-index: 1;">
+                <button id="order-modal-close" onclick="closeOrderModal()" style="position: absolute; top: 14px; right: 14px; background: rgba(255,255,255,0.2); border: none; color: #fff; width: 32px; height: 32px; border-radius: 50%; font-size: 1.3rem; cursor: pointer; display: flex; align-items: center; justify-content: center;">&times;</button>
+                <h2 style="font-weight: 800; font-size: 1.3rem; margin: 0; color: #fff;">Оформление заказа</h2>
+                <p id="order-modal-product" style="color: rgba(255,255,255,0.85); margin: 4px 0 0; font-size: 0.85rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: calc(100% - 44px);">Товары из корзины</p>
+                <div class="order-steps">
+                    <div class="order-step-ind active" id="step-1-ind">
+                        <div class="order-step-circle" id="step-1-circle">1</div>
+                        <span class="order-step-label">Данные</span>
+                    </div>
+                    <div class="order-step-line"></div>
+                    <div class="order-step-ind" id="step-2-ind">
+                        <div class="order-step-circle" id="step-2-circle">2</div>
+                        <span class="order-step-label">Доставка</span>
+                    </div>
+                    <div class="order-step-line"></div>
+                    <div class="order-step-ind" id="step-3-ind">
+                        <div class="order-step-circle" id="step-3-circle">3</div>
+                        <span class="order-step-label">Оплата</span>
+                    </div>
+                </div>
+            </div>
+
+            
+            <div id="order-step-1" style="padding: 24px 28px;">
+                <div style="font-weight: 700; font-size: 0.85rem; color: #aaa; margin-bottom: 16px; text-transform: uppercase; letter-spacing: 1px;">Ваши данные</div>
+                <div style="margin-bottom: 14px;">
+                    <label style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px; color: #444;">Имя <span style="color: #ff9800;">*</span></label>
+                    <input id="ord-name" type="text" class="order-input" placeholder="Ваше имя" oninput="clearFieldError(this)">
+                </div>
+                <div style="margin-bottom: 14px;">
+                    <label style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px; color: #444;">Фамилия</label>
+                    <input type="text" class="order-input" placeholder="Фамилия">
+                </div>
+                <div style="margin-bottom: 14px;">
+                    <label style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px; color: #444;">Телефон <span style="color: #ff9800;">*</span></label>
+                    <input id="ord-phone" type="tel" class="order-input" placeholder="+7 (999) 000-00-00" oninput="clearFieldError(this)">
+                </div>
+                <div style="margin-bottom: 20px;">
+                    <label style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px; color: #444;">E-mail</label>
+                    <input type="email" class="order-input" placeholder="your@email.ru">
+                </div>
+                <div id="step1-error-hint" style="display: none; background: #fff8e7; border: 1px solid #ff9800; border-radius: 8px; padding: 10px 14px; font-size: 0.88rem; color: #c68b00; margin-bottom: 14px;"></div>
+                <button id="order-step1-next" onclick="orderNextStep(1)" style="width: 100%; background: linear-gradient(135deg, #ff9800, #ffb300); color: #fff; border: none; padding: 15px; border-radius: 12px; font-weight: 700; font-size: 1rem; cursor: pointer;">
+                    Далее — Доставка →
+                </button>
+            </div>
+
+            
+            <div id="order-step-2" style="padding: 24px 28px; display: none;">
+                <div style="font-weight: 700; font-size: 0.85rem; color: #aaa; margin-bottom: 16px; text-transform: uppercase; letter-spacing: 1px;">Способ доставки</div>
+                <div style="display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap;">
+                    <button class="delivery-type-btn active" data-delivery-type="courier" onclick="setDeliveryType('courier', this)">🚚 Курьер</button>
+                    <button class="delivery-type-btn" data-delivery-type="pickup" onclick="setDeliveryType('pickup', this)">🏪 Самовывоз</button>
+                    <button class="delivery-type-btn" data-delivery-type="cdek" onclick="setDeliveryType('cdek', this)">📦 СДЭК</button>
+                </div>
+                <div id="delivery-courier">
+                    <div style="margin-bottom: 12px;">
+                        <label style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px; color: #444;">Город <span style="color: #ff9800;">*</span></label>
+                        <input id="delivery-courier-city" type="text" class="order-input" placeholder="Ваш город" oninput="clearFieldError(this)">
+                    </div>
+                    <div>
+                        <label style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px; color: #444;">Адрес (улица, дом, квартира) <span style="color: #ff9800;">*</span></label>
+                        <input id="delivery-courier-address" type="text" class="order-input" placeholder="Улица, дом, квартира" oninput="clearFieldError(this)">
+                    </div>
+                </div>
+                <div id="delivery-pickup" style="display: none;">
+                    <div style="font-size: 0.88rem; color: #666; margin-bottom: 10px;">Выберите удобный пункт самовывоза:</div>
+                    <label class="pickup-option">
+                        <input type="radio" name="pickup-point" value="pickup1" onchange="clearStep2Hint()">
+                        <div>
+                            <div style="font-weight: 600; font-size: 0.9rem;">ул. Ленина, 12</div>
+                            <div style="font-size: 0.8rem; color: #888;">Пн–Пт 9:00–20:00, Сб 10:00–18:00</div>
+                        </div>
+                    </label>
+                    <label class="pickup-option">
+                        <input type="radio" name="pickup-point" value="pickup2" onchange="clearStep2Hint()">
+                        <div>
+                            <div style="font-weight: 600; font-size: 0.9rem;">ул. Советская, 45</div>
+                            <div style="font-size: 0.8rem; color: #888;">Пн–Вс 10:00–22:00</div>
+                        </div>
+                    </label>
+                    <label class="pickup-option">
+                        <input type="radio" name="pickup-point" value="pickup3" onchange="clearStep2Hint()">
+                        <div>
+                            <div style="font-weight: 600; font-size: 0.9rem;">пр. Победы, 88</div>
+                            <div style="font-size: 0.8rem; color: #888;">Пн–Пт 9:00–21:00, Вых 10:00–20:00</div>
+                        </div>
+                    </label>
+                </div>
+                <div id="delivery-cdek" style="display: none;">
+                    <div style="margin-bottom: 12px;">
+                        <label style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px; color: #444;">Город доставки СДЭК <span style="color: #ff9800;">*</span></label>
+                        <input id="delivery-cdek-city" type="text" class="order-input" placeholder="Город" oninput="clearFieldError(this)">
+                    </div>
+                </div>
+                <div id="step2-error-hint" style="display: none; background: #fff8e7; border: 1px solid #ff9800; border-radius: 8px; padding: 10px 14px; font-size: 0.88rem; color: #c68b00; margin-top: 14px;"></div>
+                <div style="display: flex; gap: 10px; margin-top: 20px;">
+                    <button onclick="orderBackStep(2)" style="flex: 0 0 auto; background: #f5f5f5; color: #555; border: none; padding: 14px 20px; border-radius: 12px; font-weight: 600; cursor: pointer;">← Назад</button>
+                    <button id="order-step2-next" onclick="orderNextStep(2)" style="flex: 1; background: linear-gradient(135deg, #ff9800, #ffb300); color: #fff; border: none; padding: 14px; border-radius: 12px; font-weight: 700; font-size: 1rem; cursor: pointer;">
+                        Далее — Оплата →
+                    </button>
+                </div>
+            </div>
+
+            
+            <div id="order-step-3" style="padding: 24px 28px; display: none;">
+                <div style="font-weight: 700; font-size: 0.85rem; color: #aaa; margin-bottom: 16px; text-transform: uppercase; letter-spacing: 1px;">Оплата заказа</div>
+                <div style="background: #f9f9f9; border-radius: 14px; padding: 16px 18px; margin-bottom: 20px;">
+                    <div class="summary-row">
+                        <span style="color: #666;">Товары</span>
+                        <span id="summary-items-price" style="font-weight: 600;">0 ₽</span>
+                    </div>
+                    <div class="summary-row">
+                        <span style="color: #666;">Доставка</span>
+                        <span id="delivery-cost-val" style="font-weight: 600;">300 ₽</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; align-items: center; padding-top: 12px; margin-top: 4px; border-top: 2px solid #e0e0e0;">
+                        <span style="font-weight: 800; font-size: 1rem; color: #222;">Итого</span>
+                        <span id="delivery-total-val" style="font-weight: 900; font-size: 1.3rem; color: #ff9800;">0 ₽</span>
+                    </div>
+                </div>
+                <div class="qr-box">
+                    <div style="font-size: 0.88rem; color: #666; margin-bottom: 14px;">Отсканируйте QR-код или оплатите по номеру телефона</div>
+                    <div class="qr-placeholder">
+                        <svg viewBox="0 0 100 100" width="90" height="90">
+                            <rect x="8" y="8" width="36" height="36" fill="none" stroke="#bbb" stroke-width="4"/>
+                            <rect x="56" y="8" width="36" height="36" fill="none" stroke="#bbb" stroke-width="4"/>
+                            <rect x="8" y="56" width="36" height="36" fill="none" stroke="#bbb" stroke-width="4"/>
+                            <rect x="18" y="18" width="16" height="16" fill="#ccc"/>
+                            <rect x="66" y="18" width="16" height="16" fill="#ccc"/>
+                            <rect x="18" y="66" width="16" height="16" fill="#ccc"/>
+                            <rect x="66" y="56" width="6" height="6" fill="#ccc"/>
+                            <rect x="76" y="56" width="6" height="6" fill="#ccc"/>
+                            <rect x="66" y="66" width="6" height="6" fill="#ccc"/>
+                            <rect x="76" y="76" width="6" height="6" fill="#ccc"/>
+                        </svg>
+                    </div>
+                    <div style="font-size: 0.85rem; color: #888; margin-bottom: 4px;">К оплате:</div>
+                    <div id="qr-total" style="font-size: 1.7rem; font-weight: 900; color: #ff9800;">0 ₽</div>
+                    <div style="font-size: 0.8rem; color: #bbb; margin-top: 6px;">+7 (999) 000-00-00</div>
+                </div>
+                <div style="display: flex; gap: 10px;">
+                    <button onclick="orderBackStep(3)" style="flex: 0 0 auto; background: #f5f5f5; color: #555; border: none; padding: 14px 20px; border-radius: 12px; font-weight: 600; cursor: pointer;">← Назад</button>
+                    <button onclick="orderPaid()" style="flex: 1; background: linear-gradient(135deg, #4caf50, #66bb6a); color: #fff; border: none; padding: 14px; border-radius: 12px; font-weight: 700; font-size: 1rem; cursor: pointer; box-shadow: 0 4px 14px rgba(76,175,80,0.4);">
+                        ✓ Оплачено / Подтвердить
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+    <div id="success-notification">
+        <div style="background: rgba(255,255,255,0.25); border-radius: 50%; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+            <svg viewBox="0 0 24 24" width="26" height="26" stroke="currentColor" stroke-width="2.5" fill="none"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+        </div>
+        <div>
+            <div style="font-size: 1rem; margin-bottom: 3px;">Заказ принят!</div>
+            <div style="font-size: 0.83rem; font-weight: 400; opacity: 0.9;">Мы свяжемся с вами в ближайшее время</div>
+        </div>
+    </div>
+
+    <script>
+    var _cart_order = { deliveryType: 'courier', basePrice: 0 };
+
+    function getCartTotal() {
+        var els = document.querySelectorAll('.cart-total-price');
+        var last = els[els.length - 1];
+        if (!last) return 0;
+        return parseInt(last.textContent.replace(/[^\d]/g, ''), 10) || 0;
+    }
+
+    function getDeliveryPrice(t) { return t === 'pickup' ? 0 : t === 'cdek' ? 250 : 300; }
+
+    function updateSummary() {
+        var d = getDeliveryPrice(_cart_order.deliveryType);
+        var total = _cart_order.basePrice + d;
+        function set(id, val) { var el = document.getElementById(id); if (el) el.textContent = val; }
+        set('summary-items-price', _cart_order.basePrice.toLocaleString('ru-RU') + ' ₽');
+        set('delivery-cost-val', d === 0 ? 'Бесплатно' : d.toLocaleString('ru-RU') + ' ₽');
+        set('delivery-total-val', total.toLocaleString('ru-RU') + ' ₽');
+        set('qr-total', total.toLocaleString('ru-RU') + ' ₽');
+    }
+
+    window.setDeliveryType = function(type) {
+        _cart_order.deliveryType = type;
+        document.querySelectorAll('.delivery-type-btn').forEach(function(b) {
+            b.classList.toggle('active', b.dataset.deliveryType === type);
+        });
+        ['courier','pickup','cdek'].forEach(function(t) {
+            var el = document.getElementById('delivery-' + t);
+            if (el) el.style.display = t === type ? 'block' : 'none';
+        });
+        clearStep2Hint();
+        updateSummary();
+    };
+
+    function updateStepIndicator(step) {
+        for (var i = 1; i <= 3; i++) {
+            var ind = document.getElementById('step-' + i + '-ind');
+            var circle = document.getElementById('step-' + i + '-circle');
+            if (!ind || !circle) continue;
+            if (i < step) {
+                ind.classList.add('active');
+                circle.style.background = '#fff'; circle.style.color = '#ff9800'; circle.textContent = '✓';
+            } else if (i === step) {
+                ind.classList.add('active');
+                circle.style.background = '#fff'; circle.style.color = '#ff9800'; circle.textContent = String(i);
+            } else {
+                ind.classList.remove('active');
+                circle.style.background = 'rgba(255,255,255,0.3)'; circle.style.color = '#fff'; circle.textContent = String(i);
+            }
+        }
+    }
+
+    function showStep(step) {
+        [1,2,3].forEach(function(n) {
+            var el = document.getElementById('order-step-' + n);
+            if (el) el.style.display = n === step ? 'block' : 'none';
+        });
+        updateStepIndicator(step);
+        var inner = document.getElementById('order-modal-inner');
+        if (inner) inner.scrollTop = 0;
+    }
+
+    function setFieldError(input) { if (input) input.style.border = '2px solid #ff9800'; }
+    window.clearFieldError = function(input) { if (input) input.style.border = '1.5px solid #e0e0e0'; };
+    window.clearStep2Hint = function() { var h = document.getElementById('step2-error-hint'); if (h) h.style.display = 'none'; };
+    function showHint(id, msg) { var el = document.getElementById(id); if (el) { el.innerHTML = msg; el.style.display = 'block'; } }
+    function hideHint(id) { var el = document.getElementById(id); if (el) el.style.display = 'none'; }
+
+    function validateStep1() {
+        var name = document.getElementById('ord-name');
+        var phone = document.getElementById('ord-phone');
+        var ok = true;
+        if (!name || !name.value.trim()) { setFieldError(name); ok = false; }
+        if (!phone || !phone.value.trim()) { setFieldError(phone); ok = false; }
+        if (!ok) { showHint('step1-error-hint', 'Пожалуйста, заполните обязательные поля: <strong>Имя</strong> и <strong>Телефон</strong>.'); return false; }
+        hideHint('step1-error-hint');
+        return true;
+    }
+
+    function validateStep2() {
+        if (_cart_order.deliveryType === 'courier') {
+            var city = document.getElementById('delivery-courier-city');
+            var addr = document.getElementById('delivery-courier-address');
+            var inv = [];
+            if (!city || !city.value.trim()) { setFieldError(city); inv.push('Город'); }
+            if (!addr || !addr.value.trim()) { setFieldError(addr); inv.push('Адрес'); }
+            if (inv.length) { showHint('step2-error-hint', 'Заполните обязательные поля: <strong>' + inv.join(', ') + '</strong>.'); return false; }
+        }
+        if (_cart_order.deliveryType === 'pickup') {
+            if (!document.querySelector('input[name="pickup-point"]:checked')) {
+                showHint('step2-error-hint', 'Выберите пункт самовывоза, чтобы перейти к оплате.');
+                return false;
+            }
+        }
+        if (_cart_order.deliveryType === 'cdek') {
+            var cdek = document.getElementById('delivery-cdek-city');
+            if (!cdek || !cdek.value.trim()) { setFieldError(cdek); showHint('step2-error-hint', 'Заполните обязательное поле: <strong>Город</strong>.'); return false; }
+        }
+        hideHint('step2-error-hint');
+        return true;
+    }
+
+    function resetFlow() {
+        showStep(1);
+        hideHint('step1-error-hint'); hideHint('step2-error-hint');
+        ['ord-name','ord-phone','delivery-courier-city','delivery-courier-address','delivery-cdek-city'].forEach(function(id) {
+            var el = document.getElementById(id); if (el) el.style.border = '1.5px solid #e0e0e0';
+        });
+        setDeliveryType('courier');
+    }
+
+    window.openOrderModal = function() {
+        var m = document.getElementById('order-modal'); if (!m) return;
+        _cart_order.basePrice = getCartTotal();
+        resetFlow();
+        updateSummary();
+        m.style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+    };
+
+    window.closeOrderModal = function() {
+        var m = document.getElementById('order-modal'); if (m) m.style.display = 'none';
+        document.body.style.overflow = '';
+    };
+
+    window.orderNextStep = function(from) {
+        if (from === 1 && !validateStep1()) return;
+        if (from === 2 && !validateStep2()) return;
+        showStep(from + 1);
+        updateSummary();
+    };
+
+    window.orderBackStep = function(from) { showStep(from - 1); };
+
+    window.orderPaid = function() {
+        var name = (document.getElementById('ord-name') || {}).value || '';
+        var phone = (document.getElementById('ord-phone') || {}).value || '';
+        var total = _cart_order.basePrice + getDeliveryPrice();
+        var cart = [];
+        try { cart = JSON.parse(localStorage.getItem('zveropolis_cart')) || []; } catch(e) {}
+        var orderId = 10000 + Math.floor(Math.random() * 90000);
+        var now = new Date();
+        var months = ['Янв','Фев','Мар','Апр','Май','Июн','Июл','Авг','Сен','Окт','Ноя','Дек'];
+        var dateStr = now.getDate() + ' ' + months[now.getMonth()] + ' ' + now.getFullYear();
+        var orders = [];
+        var _orderUser = null;
+        try { _orderUser = JSON.parse(localStorage.getItem('zveropolis_user')); } catch(e) {}
+        var _orderKey = _orderUser ? 'zveropolis_orders_' + _orderUser.email.toLowerCase() : 'zveropolis_orders_guest';
+        try { orders = JSON.parse(localStorage.getItem(_orderKey)) || []; } catch(e) {}
+        orders.push({ id: orderId, date: dateStr, total: total, deliveryType: _cart_order.deliveryType, name: name, phone: phone, items: cart, status: 'new' });
+        localStorage.setItem(_orderKey, JSON.stringify(orders));
+        localStorage.removeItem('zveropolis_cart');
+        closeOrderModal();
+        var n = document.getElementById('success-notification'); if (!n) return;
+        n.style.animation = 'none'; void n.offsetHeight;
+        n.style.animation = 'slideInNotif 0.4s ease';
+        n.style.display = 'flex';
+        setTimeout(function() { n.style.display = 'none'; }, 5000);
+    };
+    </script>
+
+    <script src="../js/main.js"></script>
+
+    
+        <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-col">
+                <h4 class="footer-title">О компании</h4>
+                <ul class="footer-links">
+                    <li><a href="new.html">Акции</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4 class="footer-title">Каталог</h4>
+                <ul class="footer-links">
+                    <li><a href="dog-food.html">Корм для собак</a></li>
+                    <li><a href="cat-food.html">Корм для кошек</a></li>
+                    <li><a href="rabbit-food.html">Корм для кроликов</a></li>
+                    <li><a href="all-categories.html">Все категории</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <div class="footer-socials">
+                    <h4 class="footer-title">Мы на маркетплейсах</h4>
+                    <div class="social-icons">
+                        <a href="#" class="social-link" aria-label="OZON"><img src="../assets/images/icon/ozon.webp" alt="OZON"></a>
+                        <a href="#" class="social-link" aria-label="Wildberries"><img src="../assets/images/icon/wb.webp" alt="WB"></a>
+                    </div>
+                </div>
+                <div class="footer-socials">
+                    <h4 class="footer-title">Оставайтесь на связи</h4>
+                    <div class="social-icons">
+                        <a href="#" class="social-link" aria-label="ВКонтакте"><img src="../assets/images/icon/vk.webp" alt="VK"></a>
+                        <a href="#" class="social-link" aria-label="Telegram"><img src="../assets/images/icon/tg.webp" alt="TG"></a>
+                    </div>
+                </div>
+                <div class="footer-schedule">
+                    <h4 class="footer-title">Режим работы</h4>
+                    <p>Пн - Пт: 09:00 - 18:00</p>
+                    <p>Сб - Вс: Выходной</p>
+                </div>
+            </div>
+            <div class="footer-col footer-contact-col">
+                <h4 class="footer-title">Наши контакты</h4>
+                <ul class="footer-contact-info">
+                    <li><span class="ico">📞</span> +7 (999) 000-00-00</li>
+                    <li><span class="ico">📍</span> г. Москва</li>
+                    <li><span class="ico">✉️</span> info@zveropolis.ru</li>
+                </ul>
+                <a href="#" class="btn-order-call" onclick="openContactModal(); return false;">Заказать звонок</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>2026 &copy; «Зверополис» Все права защищены.</p>
+        </div>
+    </footer>
+
+<script>
+    function changeQty(btn, delta, price) {
+        const container = btn.parentElement;
+        const qtySpan = container.querySelector('.qty');
+        let qty = parseInt(qtySpan.innerText) + delta;
+        if (qty < 1) qty = 1;
+        qtySpan.innerText = qty;
+        
+        let total = qty * price;
+        const totalElems = document.querySelectorAll('.cart-total span:nth-child(2)');
+        totalElems.forEach(el => el.innerText = total.toLocaleString('ru-RU') + ' ₽');
+        
+        
+        document.querySelector('.cart-row span:first-child').innerText = 'Товары (' + qty + ')';
+        
+        
+        const badge = document.getElementById('cart-count');
+        if(badge) {
+            badge.innerText = qty;
+            badge.style.transform = 'scale(1.5)';
+            setTimeout(() => badge.style.transform = 'scale(1)', 300);
+        }
+    }
+</script>
+
+    
+    
+
+</body>
+</html>
